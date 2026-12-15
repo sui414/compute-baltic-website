@@ -53,6 +53,9 @@ h2[id]:hover .anchor,h3[id]:hover .anchor,.anchor:focus{opacity:1}
           font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
   .partdiv-dek{font-size:.98rem;color:#5B6660;max-width:46em;font-style:italic}
   .partdiv + h2{border-top:0;margin-top:34px;padding-top:0}
+  /* proofreading marks for the operator->inference / landlord->neocloud rename;
+     delete this rule and the spans once the wording is signed off */
+  .chg{color:#C81E1E}
   .kicker{font-family:ui-monospace,Menlo,monospace;font-size:.74rem;letter-spacing:.14em;
           text-transform:uppercase;color:#DC3400}
   .standfirst{font-size:1.15rem;color:#444;font-style:italic;margin:.6em 0 1.4em}
@@ -130,7 +133,7 @@ svg [data-t]{cursor:crosshair}
 <h2 id="summary">Summary<a class="anchor" href="#summary" aria-label="link to this section">#</a></h2>
 <p><i>Research notes. The diagrams are conceptual and the economics illustrative; nothing here is a
 measured market observation unless it cites one of the first two papers.</i></p>
-<p><b>Part 1 showed that a pure inference operator is squeezed from both ends at once, and that the
+<p><b>Part 1 showed that a pure inference <span class="chg">inference provider</span> is squeezed from both ends at once, and that the
 squeeze is multiplicative.</b> The conclusion there was structural: own the silicon, or own the model
 and the demand, or be arbitraged. This piece asks whether that is a new fact about compute or an old
 fact about intermediation — by setting the token layer beside the one market that has already run the
@@ -141,7 +144,7 @@ aggregation, and the collapse of take rates on pure routing. The parallel holds 
 any right to — and where it breaks is the interesting part. <b>A crypto asset is fungible and an
 inference is not</b>, which means best execution in AI is not a price problem but a utility problem:
 cost, speed, reliability and quality at once, and only one of those is knowable before you buy.</p>
-<p>That gives the operator layer a third possible position, one the arithmetic in Part 1 does not
+<p>That gives the <span class="chg">inference provider</span> layer a third possible position, one the arithmetic in Part 1 does not
 reach. Owning silicon and owning demand are the two defences Part 1 identifies. The third is
 <b>owning the measurement</b> — because the serving configuration is public within a benchmark cycle
 (<a href="margin-in-the-machine.html#race-to-the-bottom">Part 1 §7</a>), but credible verification of
@@ -250,7 +253,7 @@ intermediary incentives. AI introduces an additional challenge: the service is h
 quantity consumed is uncertain, and the quality of execution cannot be fully verified before
 purchase.</p>
 <p>Which closes the series where Part 1 opened it. Part 1 showed the margin in the machine is being
-competed away at the operator layer. Part 2 showed that nobody can agree what the input to that
+competed away at the <span class="chg">inference provider</span> layer. Part 2 showed that nobody can agree what the input to that
 machine costs. This piece argues the same unverifiability runs one layer further up — and that
 whoever can prove what was actually delivered, rather than what was advertised, holds the position
 the arithmetic cannot erode.</p>
