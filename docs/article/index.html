@@ -194,23 +194,23 @@ hour and sells tokens by the million
 spread&rdquo;</a>).<sup class="fn"><a href="#ref-5">[5]</a></sup> <b>This article is the ledger for
 compute&rsquo;s crack spread.</b></p>
 <h2 class="sub" id="3-how-the-margin-is-measured">1.1 · The Economic Value of a GPU<a class="anchor" href="#3-how-the-margin-is-measured" aria-label="link to this section">#</a></h2>
-<p>The unit economics of compute are four questions chained together:</p>
+<p>The economics of compute are four questions chained together:</p>
 <ol>
 <li><b>What does the GPU cost?</b> — for a neocloud it is the CapEx: the street price of the chip, deployed in a node or rack. For an inference provider it is the rent for the chip per hour, on a reserved term or spot.</li>
 <li><b>What token throughput can it generate?</b> — bounded by the physics of the chip, but also highly dependent on serving efficiency: tokens/second per GPU at a given responsiveness per user.</li>
-<li><b>What revenue does it print at token market prices?</b> — token throughput × the settled market price per token.</li>
+<li><b>What revenue does that print at current token prices?</b> — token throughput × the settled market price per token.</li>
 <li><b>What is the margin, per GPU type?</b> — for a neocloud it is the payback months against the buy-in cost. For an inference provider it is the token revenue minus the rent for compute.</li>
 </ol>
 <p>Each question has a real, public dataset behind it:</p>
 <ul>
 <li><b>The GPU sale price / CapEx:</b> street-quote ranges<sup class="fn"><a href="#ref-10">[10]</a></sup> — H100 nodes at ~$250–320k per 8 GPUs through GB300 NVL72 racks
-at $3.7–4M per 72 (sources in the appendix). Our data cross-checks against
-<a href="https://compute.exchange">Compute Exchange</a>'s live secondary-market quotes.<sup class="fn"><a href="#ref-11">[11]</a></sup></li>
+at $3.7–4M per 72 (sources in the appendix). Our data also cross-checks against live
+secondary-market quotes.<sup class="fn"><a href="#ref-11">[11]</a></sup></li>
 <li><b>The GPU rental price / index:</b> we built a cross-venue composite index<sup class="fn"><a href="#ref-8">[8]</a></sup>
 (using <a href="https://vast.ai">vast.ai</a> 5-minute marketplace sweeps, the
 <a href="https://ornnai.com">Ornn</a> index, <a href="https://www.runpod.io">RunPod</a>,
 <a href="https://www.silicondata.com">Silicon Data</a>,
-<a href="https://www.primeintellect.ai">Prime Intellect</a>, Mithril), plus posted list prices from
+<a href="https://www.primeintellect.ai">Prime Intellect</a>), plus posted list prices from
 neoclouds<sup class="fn"><a href="#ref-9">[9]</a></sup> (<a href="https://www.coreweave.com/pricing">CoreWeave</a>,
 <a href="https://nebius.com/prices">Nebius</a>, <a href="https://crusoe.ai/cloud/pricing">Crusoe</a>)
 and platforms (<a href="https://fireworks.ai/pricing">Fireworks</a>,
@@ -1307,1439 +1307,647 @@ and platforms (<a href="https://fireworks.ai/pricing">Fireworks</a>,
   B300: 1,211  (+21%)  $9.69/GPU-hr"/><rect x="610.0" y="103.3" width="12.0" height="2.6" fill="#B05C1F" opacity="1"/><text x="627" y="112.33448335979006" text-anchor="start" style="font-size:10.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400">B200 1,821</text><rect x="610.0" y="135.4" width="12.0" height="2.6" fill="#B02E2E" opacity="1"/><text x="627" y="144.42022150243616" text-anchor="start" style="font-size:10.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700">Composite 1,595</text><rect x="610.0" y="149.4" width="12.0" height="2.6" fill="#3E4B8E" opacity="1"/><text x="627" y="158.42022150243616" text-anchor="start" style="font-size:10.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400">H100 SXM 1,519</text><rect x="610.0" y="173.0" width="12.0" height="2.6" fill="#00897B" opacity="1"/><text x="627" y="181.95313948046945" text-anchor="start" style="font-size:10.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400">H200 1,331</text><rect x="610.0" y="190.0" width="12.0" height="2.6" fill="#8E3D5C" opacity="1"/><text x="627" y="199.00579906957967" text-anchor="start" style="font-size:10.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400">B300* 1,211</text><text x="54" y="342" text-anchor="start" style="font-size:9.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">* one reporting venue, so it is drawn but not weighted into the composite</text><circle cx="602.0" cy="141.4" r="3.4" fill="#B02E2E"/></g></svg><div class="cbfig-src">Source: vast.ai, Ornn, RunPod, Silicon Data, Prime Intellect — on-demand rent, cross-venue median</div></figure><!--/CB:cbi--></div>
 <ul>
 <li><b>The GPU throughput physics:</b> <a href="https://inferencex.semianalysis.com">SemiAnalysis InferenceX</a> — an
-open-source (<a href="https://github.com/SemiAnalysisAI/InferenceX">Apache-2.0, on GitHub</a>),
-continuously-run inference benchmark<sup class="fn"><a href="#ref-6">[6]</a></sup>. We reference the
-output tokens/sec per GPU and interactivity (tokens/sec each user experiences) and divide by every GPU
+open-source, continuously-run inference benchmark<sup class="fn"><a href="#ref-6">[6]</a></sup>. We
+snapshot the latest output tokens/sec per GPU and interactivity (tokens/sec each user experiences) and divide by every GPU
 in the serving system, including prefill pools in disaggregated setups. We also integrate <b>AgentX</b><sup class="fn"><a href="#ref-14">[14]</a></sup> —
-SemiAnalysis&rsquo;s agentic benchmark, built with NVIDIA — which replays captured coding-agent
-sessions, reproducing their KV-cache block structure, to estimate realistic revenue for the agentic
-case.</li>
+SemiAnalysis&rsquo;s agentic benchmark built with NVIDIA — to estimate realistic revenue for the
+agentic case.</li>
 <li><b>The token market price:</b> OpenRouter settled token prices, averaged over the trailing 7 days<sup class="fn"><a href="#ref-7">[7]</a></sup> — our daily scrape of token-weighted effective
 prices across every provider serving each model (e.g. GLM-5.2 settles at $0.24/M input, $3.79/M output;
 Kimi K3 at $0.36/$14.44). We now hold 123 consecutive days of this panel, which is what makes the
-marked-to-market margin series in <a href="pricing-compute.html#5-a-chip-s-revenue-is-a-curve-not-a-number">Section 3 of Part 2</a> possible at all.</li>
+marked-to-market margin series in <a href="#the-margin-marked-daily-one-b200-five-models">Section 2</a> possible at all.</li>
 </ul>
-<div class="wmtab"><!--CB:tokenprice--><figure class="cbfig"><div class="cbfig-head"><img class="cbfig-logo" src="data:image/png;base64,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" alt=""><div class="cbfig-brand">Pantera Research Lab<span>@sui414</span></div><div class="cbfig-title">The Blended Price of a Token</div><div class="cbfig-sub">$ per million tokens at the mix each model is served at</div></div><svg viewBox="0 0 760 338" width="100%" style="display:block;height:auto" contenteditable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,-42.0)"><line x1="58.0" x2="564.0" y1="313.5" y2="313.5" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="317.00291704232154" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.005</text><line x1="58.0" x2="564.0" y1="283.3" y2="283.3" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="286.78893806041833" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.01</text><line x1="58.0" x2="564.0" y1="253.1" y2="253.1" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="256.574959078515" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.02</text><line x1="58.0" x2="564.0" y1="213.1" y2="213.1" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="216.63425140400088" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.05</text><line x1="58.0" x2="564.0" y1="182.9" y2="182.9" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="186.4202724220976" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.1</text><line x1="58.0" x2="564.0" y1="152.7" y2="152.7" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="156.20629344019437" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.2</text><line x1="58.0" x2="564.0" y1="112.8" y2="112.8" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="116.26558576568019" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.5</text><line x1="58.0" x2="564.0" y1="82.6" y2="82.6" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="86.05160678377695" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$1</text><line x1="58.0" x2="564.0" y1="52.3" y2="52.3" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="55.83762780187368" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$2</text><line x1="108.6" x2="108.6" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="108.6" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Aug</text><line x1="213.2" x2="213.2" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="213.17333333333332" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Sep</text><line x1="314.4" x2="314.4" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="314.37333333333333" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Oct</text><line x1="418.9" x2="418.9" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="418.9466666666667" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Nov</text><line x1="523.5" x2="523.5" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="523.52" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Dec</text><polyline points="368.3,252.1 371.7,257.9 375.1,249.1 378.5,243.3 381.8,243.5 385.2,236.2 388.6,241.9 392.0,245.4 395.3,247.5 398.7,242.2 402.1,245.0 405.5,248.0 408.8,246.8 412.2,249.0 415.6,256.6 418.9,257.1 422.3,248.4 425.7,248.0 429.1,250.8 432.4,243.6 435.8,241.1 439.2,247.5 442.6,251.2 445.9,247.8 449.3,246.8 452.7,248.0 456.1,248.0 459.4,247.3 462.8,252.8 466.2,255.6 469.5,250.4 472.9,249.2 476.3,249.8 479.7,248.9 483.0,250.0 486.4,255.8 489.8,260.2 499.9,251.7 513.4,268.9 523.5,253.2 530.3,253.4 537.0,254.5 547.1,256.6 553.9,257.1 557.3,263.9 560.6,254.4 564.0,250.8" fill="none" stroke="#3E4B8E" stroke-width="1.7" opacity=".9"/><circle cx="368.3" cy="252.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-17
+<div class="wmtab"><!--CB:tokenprice--><figure class="cbfig"><div class="cbfig-head"><img class="cbfig-logo" src="data:image/png;base64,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" alt=""><div class="cbfig-brand">Pantera Research Lab<span>@sui414</span></div><div class="cbfig-title">The Blended Price of a Token (Top 5 Models by Usage)</div><div class="cbfig-sub">$ per million tokens at the mix each model is served at empirically on OpenRouter</div></div><svg viewBox="0 0 760 338" width="100%" style="display:block;height:auto" contenteditable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,-42.0)"><line x1="58.0" x2="564.0" y1="313.5" y2="313.5" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="317.00291704232154" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.005</text><line x1="58.0" x2="564.0" y1="283.3" y2="283.3" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="286.78893806041833" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.01</text><line x1="58.0" x2="564.0" y1="253.1" y2="253.1" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="256.574959078515" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.02</text><line x1="58.0" x2="564.0" y1="213.1" y2="213.1" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="216.63425140400088" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.05</text><line x1="58.0" x2="564.0" y1="182.9" y2="182.9" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="186.4202724220976" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.1</text><line x1="58.0" x2="564.0" y1="152.7" y2="152.7" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="156.20629344019437" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.2</text><line x1="58.0" x2="564.0" y1="112.8" y2="112.8" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="116.26558576568019" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$0.5</text><line x1="58.0" x2="564.0" y1="82.6" y2="82.6" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="86.05160678377695" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$1</text><line x1="58.0" x2="564.0" y1="52.3" y2="52.3" stroke="#E6E6E4" stroke-width="0.6" opacity="1"/><text x="50" y="55.83762780187368" text-anchor="end" style="font-size:10.5px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">$2</text><line x1="85.6" x2="85.6" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="85.6" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Sep</text><line x1="223.6" x2="223.6" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="223.6" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Oct</text><line x1="366.2" x2="366.2" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="366.20000000000005" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Nov</text><line x1="508.8" x2="508.8" y1="46.0" y2="330.0" stroke="#E6E6E4" stroke-width="0.6" opacity="0.7"/><text x="508.79999999999995" y="345" text-anchor="middle" style="font-size:10px;fill:#5B6660;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Dec</text><polyline points="297.2,252.1 301.8,257.9 306.4,249.1 311.0,243.3 315.6,243.5 320.2,236.2 324.8,241.9 329.4,245.4 334.0,247.5 338.6,242.2 343.2,245.0 347.8,248.0 352.4,246.8 357.0,249.0 361.6,256.6 366.2,257.1 370.8,248.4 375.4,248.0 380.0,250.8 384.6,243.6 389.2,241.1 393.8,247.5 398.4,251.2 403.0,247.8 407.6,246.8 412.2,248.0 416.8,248.0 421.4,247.3 426.0,252.8 430.6,255.6 435.2,250.4 439.8,249.2 444.4,249.8 449.0,248.9 453.6,250.0 458.2,255.8 462.8,260.2 476.6,251.7 495.0,268.9 508.8,253.2 518.0,253.4 527.2,254.5 541.0,256.6 550.2,257.1 554.8,263.9 559.4,254.4 564.0,250.8" fill="none" stroke="#3E4B8E" stroke-width="1.7" opacity=".9"/><circle cx="297.2" cy="252.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-17
 $0.020 per million tokens
-blended at 77:1 input:output"/><circle cx="371.7" cy="257.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-18
+blended at 77:1 input:output"/><circle cx="301.8" cy="257.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-18
 $0.018 per million tokens
-blended at 77:1 input:output"/><circle cx="375.1" cy="249.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-19
+blended at 77:1 input:output"/><circle cx="306.4" cy="249.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-19
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="378.5" cy="243.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-20
+blended at 77:1 input:output"/><circle cx="311.0" cy="243.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-20
 $0.025 per million tokens
-blended at 77:1 input:output"/><circle cx="381.8" cy="243.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-21
+blended at 77:1 input:output"/><circle cx="315.6" cy="243.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-21
 $0.025 per million tokens
-blended at 77:1 input:output"/><circle cx="385.2" cy="236.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-22
+blended at 77:1 input:output"/><circle cx="320.2" cy="236.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-22
 $0.029 per million tokens
-blended at 77:1 input:output"/><circle cx="388.6" cy="241.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-23
+blended at 77:1 input:output"/><circle cx="324.8" cy="241.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-23
 $0.026 per million tokens
-blended at 77:1 input:output"/><circle cx="392.0" cy="245.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-24
+blended at 77:1 input:output"/><circle cx="329.4" cy="245.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-24
 $0.024 per million tokens
-blended at 77:1 input:output"/><circle cx="395.3" cy="247.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-25
+blended at 77:1 input:output"/><circle cx="334.0" cy="247.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-25
 $0.023 per million tokens
-blended at 77:1 input:output"/><circle cx="398.7" cy="242.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-26
+blended at 77:1 input:output"/><circle cx="338.6" cy="242.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-26
 $0.026 per million tokens
-blended at 77:1 input:output"/><circle cx="402.1" cy="245.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-27
+blended at 77:1 input:output"/><circle cx="343.2" cy="245.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-27
 $0.024 per million tokens
-blended at 77:1 input:output"/><circle cx="405.5" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-28
+blended at 77:1 input:output"/><circle cx="347.8" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-28
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="408.8" cy="246.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-29
+blended at 77:1 input:output"/><circle cx="352.4" cy="246.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-29
 $0.023 per million tokens
-blended at 77:1 input:output"/><circle cx="412.2" cy="249.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-30
+blended at 77:1 input:output"/><circle cx="357.0" cy="249.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-30
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="415.6" cy="256.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-31
+blended at 77:1 input:output"/><circle cx="361.6" cy="256.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-10-31
 $0.018 per million tokens
-blended at 77:1 input:output"/><circle cx="418.9" cy="257.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-01
+blended at 77:1 input:output"/><circle cx="366.2" cy="257.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-01
 $0.018 per million tokens
-blended at 77:1 input:output"/><circle cx="422.3" cy="248.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-02
+blended at 77:1 input:output"/><circle cx="370.8" cy="248.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-02
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="425.7" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-03
+blended at 77:1 input:output"/><circle cx="375.4" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-03
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="429.1" cy="250.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-04
+blended at 77:1 input:output"/><circle cx="380.0" cy="250.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-04
 $0.021 per million tokens
-blended at 77:1 input:output"/><circle cx="432.4" cy="243.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-05
+blended at 77:1 input:output"/><circle cx="384.6" cy="243.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-05
 $0.025 per million tokens
-blended at 77:1 input:output"/><circle cx="435.8" cy="241.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-06
+blended at 77:1 input:output"/><circle cx="389.2" cy="241.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-06
 $0.026 per million tokens
-blended at 77:1 input:output"/><circle cx="439.2" cy="247.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-07
+blended at 77:1 input:output"/><circle cx="393.8" cy="247.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-07
 $0.023 per million tokens
-blended at 77:1 input:output"/><circle cx="442.6" cy="251.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-08
+blended at 77:1 input:output"/><circle cx="398.4" cy="251.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-08
 $0.021 per million tokens
-blended at 77:1 input:output"/><circle cx="445.9" cy="247.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-09
+blended at 77:1 input:output"/><circle cx="403.0" cy="247.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-09
 $0.023 per million tokens
-blended at 77:1 input:output"/><circle cx="449.3" cy="246.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-10
+blended at 77:1 input:output"/><circle cx="407.6" cy="246.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-10
 $0.023 per million tokens
-blended at 77:1 input:output"/><circle cx="452.7" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-11
+blended at 77:1 input:output"/><circle cx="412.2" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-11
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="456.1" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-12
+blended at 77:1 input:output"/><circle cx="416.8" cy="248.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-12
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="459.4" cy="247.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-13
+blended at 77:1 input:output"/><circle cx="421.4" cy="247.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-13
 $0.023 per million tokens
-blended at 77:1 input:output"/><circle cx="462.8" cy="252.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-14
+blended at 77:1 input:output"/><circle cx="426.0" cy="252.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-14
 $0.020 per million tokens
-blended at 77:1 input:output"/><circle cx="466.2" cy="255.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-15
+blended at 77:1 input:output"/><circle cx="430.6" cy="255.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-15
 $0.019 per million tokens
-blended at 77:1 input:output"/><circle cx="469.5" cy="250.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-16
+blended at 77:1 input:output"/><circle cx="435.2" cy="250.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-16
 $0.021 per million tokens
-blended at 77:1 input:output"/><circle cx="472.9" cy="249.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-17
+blended at 77:1 input:output"/><circle cx="439.8" cy="249.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-17
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="476.3" cy="249.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-18
+blended at 77:1 input:output"/><circle cx="444.4" cy="249.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-18
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="479.7" cy="248.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-19
+blended at 77:1 input:output"/><circle cx="449.0" cy="248.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-19
 $0.022 per million tokens
-blended at 77:1 input:output"/><circle cx="483.0" cy="250.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-20
+blended at 77:1 input:output"/><circle cx="453.6" cy="250.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-20
 $0.021 per million tokens
-blended at 77:1 input:output"/><circle cx="486.4" cy="255.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-21
+blended at 77:1 input:output"/><circle cx="458.2" cy="255.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-21
 $0.019 per million tokens
-blended at 77:1 input:output"/><circle cx="489.8" cy="260.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-22
+blended at 77:1 input:output"/><circle cx="462.8" cy="260.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-22
 $0.017 per million tokens
-blended at 77:1 input:output"/><circle cx="499.9" cy="251.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-25
+blended at 77:1 input:output"/><circle cx="476.6" cy="251.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-25
 $0.021 per million tokens
-blended at 77:1 input:output"/><circle cx="513.4" cy="268.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-29
+blended at 77:1 input:output"/><circle cx="495.0" cy="268.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-11-29
 $0.014 per million tokens
-blended at 77:1 input:output"/><circle cx="523.5" cy="253.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-02
+blended at 77:1 input:output"/><circle cx="508.8" cy="253.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-02
 $0.020 per million tokens
-blended at 77:1 input:output"/><circle cx="530.3" cy="253.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-04
+blended at 77:1 input:output"/><circle cx="518.0" cy="253.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-04
 $0.020 per million tokens
-blended at 77:1 input:output"/><circle cx="537.0" cy="254.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-06
+blended at 77:1 input:output"/><circle cx="527.2" cy="254.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-06
 $0.019 per million tokens
-blended at 77:1 input:output"/><circle cx="547.1" cy="256.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-09
+blended at 77:1 input:output"/><circle cx="541.0" cy="256.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-09
 $0.018 per million tokens
-blended at 77:1 input:output"/><circle cx="553.9" cy="257.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-11
+blended at 77:1 input:output"/><circle cx="550.2" cy="257.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-11
 $0.018 per million tokens
-blended at 77:1 input:output"/><circle cx="557.3" cy="263.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-12
+blended at 77:1 input:output"/><circle cx="554.8" cy="263.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-12
 $0.016 per million tokens
-blended at 77:1 input:output"/><circle cx="560.6" cy="254.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-13
+blended at 77:1 input:output"/><circle cx="559.4" cy="254.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-13
 $0.019 per million tokens
 blended at 77:1 input:output"/><circle cx="564.0" cy="250.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash 1017 · 2026-12-14
 $0.021 per million tokens
-blended at 77:1 input:output"/><polyline points="469.5,289.6 472.9,291.3 476.3,292.8 479.7,293.4 483.0,293.6 486.4,303.8 489.8,309.5 499.9,302.8 513.4,297.7 523.5,289.6 530.3,289.9 537.0,291.7 547.1,287.8 553.9,286.5 557.3,291.1 560.6,289.9 564.0,283.5" fill="none" stroke="#0B6374" stroke-width="1.7" opacity=".9"/><circle cx="469.5" cy="289.6" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-16
+blended at 77:1 input:output"/><polyline points="435.2,289.6 439.8,291.3 444.4,292.8 449.0,293.4 453.6,293.6 458.2,303.8 462.8,309.5 476.6,302.8 495.0,297.7 508.8,289.6 518.0,289.9 527.2,291.7 541.0,287.8 550.2,286.5 554.8,291.1 559.4,289.9 564.0,283.5" fill="none" stroke="#0B6374" stroke-width="1.7" opacity=".9"/><circle cx="435.2" cy="289.6" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-16
 $0.009 per million tokens
-blended at 142:1 input:output"/><circle cx="472.9" cy="291.3" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-17
+blended at 142:1 input:output"/><circle cx="439.8" cy="291.3" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-17
 $0.008 per million tokens
-blended at 142:1 input:output"/><circle cx="476.3" cy="292.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-18
+blended at 142:1 input:output"/><circle cx="444.4" cy="292.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-18
 $0.008 per million tokens
-blended at 142:1 input:output"/><circle cx="479.7" cy="293.4" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-19
+blended at 142:1 input:output"/><circle cx="449.0" cy="293.4" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-19
 $0.008 per million tokens
-blended at 142:1 input:output"/><circle cx="483.0" cy="293.6" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-20
+blended at 142:1 input:output"/><circle cx="453.6" cy="293.6" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-20
 $0.008 per million tokens
-blended at 142:1 input:output"/><circle cx="486.4" cy="303.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-21
+blended at 142:1 input:output"/><circle cx="458.2" cy="303.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-21
 $0.006 per million tokens
-blended at 142:1 input:output"/><circle cx="489.8" cy="309.5" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-22
+blended at 142:1 input:output"/><circle cx="462.8" cy="309.5" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-22
 $0.005 per million tokens
-blended at 142:1 input:output"/><circle cx="499.9" cy="302.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-25
+blended at 142:1 input:output"/><circle cx="476.6" cy="302.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-25
 $0.006 per million tokens
-blended at 142:1 input:output"/><circle cx="513.4" cy="297.7" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-29
+blended at 142:1 input:output"/><circle cx="495.0" cy="297.7" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-11-29
 $0.007 per million tokens
-blended at 142:1 input:output"/><circle cx="523.5" cy="289.6" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-02
+blended at 142:1 input:output"/><circle cx="508.8" cy="289.6" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-02
 $0.009 per million tokens
-blended at 142:1 input:output"/><circle cx="530.3" cy="289.9" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-04
+blended at 142:1 input:output"/><circle cx="518.0" cy="289.9" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-04
 $0.009 per million tokens
-blended at 142:1 input:output"/><circle cx="537.0" cy="291.7" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-06
+blended at 142:1 input:output"/><circle cx="527.2" cy="291.7" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-06
 $0.008 per million tokens
-blended at 142:1 input:output"/><circle cx="547.1" cy="287.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-09
+blended at 142:1 input:output"/><circle cx="541.0" cy="287.8" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-09
 $0.009 per million tokens
-blended at 142:1 input:output"/><circle cx="553.9" cy="286.5" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-11
+blended at 142:1 input:output"/><circle cx="550.2" cy="286.5" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-11
 $0.009 per million tokens
-blended at 142:1 input:output"/><circle cx="557.3" cy="291.1" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-12
+blended at 142:1 input:output"/><circle cx="554.8" cy="291.1" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-12
 $0.008 per million tokens
-blended at 142:1 input:output"/><circle cx="560.6" cy="289.9" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-13
+blended at 142:1 input:output"/><circle cx="559.4" cy="289.9" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-13
 $0.009 per million tokens
 blended at 142:1 input:output"/><circle cx="564.0" cy="283.5" r="4.2" fill="transparent" data-t="Hy4 flash · 2026-12-14
 $0.010 per million tokens
-blended at 142:1 input:output"/><polyline points="243.5,227.1 246.9,212.9 250.3,208.8 253.7,205.2 257.0,196.6 260.4,197.9 263.8,209.2 267.1,206.3 273.9,232.8 277.3,228.4 280.6,217.7 284.0,215.7 287.4,210.4 290.8,213.7 294.1,216.8 297.5,222.9 300.9,222.0 304.3,221.2 307.6,222.2 311.0,217.7 314.4,218.4 317.7,222.3 321.1,226.5 324.5,224.6 327.9,216.1 331.2,216.8 334.6,216.7 338.0,213.3 341.4,220.6 344.7,223.7 348.1,227.2 351.5,226.1 354.9,225.7 358.2,221.1 361.6,225.9 365.0,225.6 368.3,226.7 371.7,220.4 375.1,222.9 378.5,222.2 381.8,221.2 385.2,221.5 388.6,217.4 392.0,212.0 395.3,223.6 398.7,219.7 402.1,220.9 405.5,220.1 408.8,221.5 412.2,224.4 415.6,226.9 418.9,228.9 422.3,225.9 425.7,226.3 429.1,229.0 432.4,225.0 435.8,226.2 439.2,207.4 442.6,220.5 445.9,226.4 449.3,225.2 452.7,220.9 456.1,219.2 459.4,212.5 462.8,218.1 466.2,220.0 469.5,218.5 472.9,219.8 476.3,218.8 479.7,219.0 483.0,220.3 486.4,221.8 489.8,220.1 499.9,221.5 513.4,228.1 523.5,223.7 530.3,225.2 537.0,233.9 547.1,229.7 553.9,226.7 557.3,229.1 560.6,228.1 564.0,227.9" fill="none" stroke="#B05C1F" stroke-width="1.7" opacity=".9"/><circle cx="243.5" cy="227.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-10
+blended at 142:1 input:output"/><polyline points="127.0,227.1 131.6,212.9 136.2,208.8 140.8,205.2 145.4,196.6 150.0,197.9 154.6,209.2 159.2,206.3 168.4,232.8 173.0,228.4 177.6,217.7 182.2,215.7 186.8,210.4 191.4,213.7 196.0,216.8 200.6,222.9 205.2,222.0 209.8,221.2 214.4,222.2 219.0,217.7 223.6,218.4 228.2,222.3 232.8,226.5 237.4,224.6 242.0,216.1 246.6,216.8 251.2,216.7 255.8,213.3 260.4,220.6 265.0,223.7 269.6,227.2 274.2,226.1 278.8,225.7 283.4,221.1 288.0,225.9 292.6,225.6 297.2,226.7 301.8,220.4 306.4,222.9 311.0,222.2 315.6,221.2 320.2,221.5 324.8,217.4 329.4,212.0 334.0,223.6 338.6,219.7 343.2,220.9 347.8,220.1 352.4,221.5 357.0,224.4 361.6,226.9 366.2,228.9 370.8,225.9 375.4,226.3 380.0,229.0 384.6,225.0 389.2,226.2 393.8,207.4 398.4,220.5 403.0,226.4 407.6,225.2 412.2,220.9 416.8,219.2 421.4,212.5 426.0,218.1 430.6,220.0 435.2,218.5 439.8,219.8 444.4,218.8 449.0,219.0 453.6,220.3 458.2,221.8 462.8,220.1 476.6,221.5 495.0,228.1 508.8,223.7 518.0,225.2 527.2,233.9 541.0,229.7 550.2,226.7 554.8,229.1 559.4,228.1 564.0,227.9" fill="none" stroke="#B05C1F" stroke-width="1.7" opacity=".9"/><circle cx="127.0" cy="227.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-10
 $0.036 per million tokens
-blended at 42:1 input:output"/><circle cx="246.9" cy="212.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-11
+blended at 42:1 input:output"/><circle cx="131.6" cy="212.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-11
 $0.050 per million tokens
-blended at 42:1 input:output"/><circle cx="250.3" cy="208.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-12
+blended at 42:1 input:output"/><circle cx="136.2" cy="208.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-12
 $0.055 per million tokens
-blended at 42:1 input:output"/><circle cx="253.7" cy="205.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-13
+blended at 42:1 input:output"/><circle cx="140.8" cy="205.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-13
 $0.060 per million tokens
-blended at 42:1 input:output"/><circle cx="257.0" cy="196.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-14
+blended at 42:1 input:output"/><circle cx="145.4" cy="196.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-14
 $0.073 per million tokens
-blended at 42:1 input:output"/><circle cx="260.4" cy="197.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-15
+blended at 42:1 input:output"/><circle cx="150.0" cy="197.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-15
 $0.071 per million tokens
-blended at 42:1 input:output"/><circle cx="263.8" cy="209.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-16
+blended at 42:1 input:output"/><circle cx="154.6" cy="209.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-16
 $0.055 per million tokens
-blended at 42:1 input:output"/><circle cx="267.1" cy="206.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-17
+blended at 42:1 input:output"/><circle cx="159.2" cy="206.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-17
 $0.059 per million tokens
-blended at 42:1 input:output"/><circle cx="273.9" cy="232.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-19
+blended at 42:1 input:output"/><circle cx="168.4" cy="232.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-19
 $0.032 per million tokens
-blended at 42:1 input:output"/><circle cx="277.3" cy="228.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-20
+blended at 42:1 input:output"/><circle cx="173.0" cy="228.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-20
 $0.035 per million tokens
-blended at 42:1 input:output"/><circle cx="280.6" cy="217.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-21
+blended at 42:1 input:output"/><circle cx="177.6" cy="217.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-21
 $0.045 per million tokens
-blended at 42:1 input:output"/><circle cx="284.0" cy="215.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-22
+blended at 42:1 input:output"/><circle cx="182.2" cy="215.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-22
 $0.047 per million tokens
-blended at 42:1 input:output"/><circle cx="287.4" cy="210.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-23
+blended at 42:1 input:output"/><circle cx="186.8" cy="210.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-23
 $0.053 per million tokens
-blended at 42:1 input:output"/><circle cx="290.8" cy="213.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-24
+blended at 42:1 input:output"/><circle cx="191.4" cy="213.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-24
 $0.049 per million tokens
-blended at 42:1 input:output"/><circle cx="294.1" cy="216.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-25
+blended at 42:1 input:output"/><circle cx="196.0" cy="216.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-25
 $0.046 per million tokens
-blended at 42:1 input:output"/><circle cx="297.5" cy="222.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-26
+blended at 42:1 input:output"/><circle cx="200.6" cy="222.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-26
 $0.040 per million tokens
-blended at 42:1 input:output"/><circle cx="300.9" cy="222.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-27
+blended at 42:1 input:output"/><circle cx="205.2" cy="222.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-27
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="304.3" cy="221.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-28
+blended at 42:1 input:output"/><circle cx="209.8" cy="221.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-28
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="307.6" cy="222.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-29
+blended at 42:1 input:output"/><circle cx="214.4" cy="222.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-29
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="311.0" cy="217.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-30
+blended at 42:1 input:output"/><circle cx="219.0" cy="217.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-09-30
 $0.045 per million tokens
-blended at 42:1 input:output"/><circle cx="314.4" cy="218.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-01
+blended at 42:1 input:output"/><circle cx="223.6" cy="218.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-01
 $0.044 per million tokens
-blended at 42:1 input:output"/><circle cx="317.7" cy="222.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-02
+blended at 42:1 input:output"/><circle cx="228.2" cy="222.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-02
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="321.1" cy="226.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-03
+blended at 42:1 input:output"/><circle cx="232.8" cy="226.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-03
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="324.5" cy="224.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-04
+blended at 42:1 input:output"/><circle cx="237.4" cy="224.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-04
 $0.038 per million tokens
-blended at 42:1 input:output"/><circle cx="327.9" cy="216.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-05
+blended at 42:1 input:output"/><circle cx="242.0" cy="216.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-05
 $0.047 per million tokens
-blended at 42:1 input:output"/><circle cx="331.2" cy="216.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-06
+blended at 42:1 input:output"/><circle cx="246.6" cy="216.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-06
 $0.046 per million tokens
-blended at 42:1 input:output"/><circle cx="334.6" cy="216.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-07
+blended at 42:1 input:output"/><circle cx="251.2" cy="216.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-07
 $0.046 per million tokens
-blended at 42:1 input:output"/><circle cx="338.0" cy="213.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-08
+blended at 42:1 input:output"/><circle cx="255.8" cy="213.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-08
 $0.050 per million tokens
-blended at 42:1 input:output"/><circle cx="341.4" cy="220.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-09
+blended at 42:1 input:output"/><circle cx="260.4" cy="220.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-09
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="344.7" cy="223.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-10
+blended at 42:1 input:output"/><circle cx="265.0" cy="223.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-10
 $0.039 per million tokens
-blended at 42:1 input:output"/><circle cx="348.1" cy="227.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-11
+blended at 42:1 input:output"/><circle cx="269.6" cy="227.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-11
 $0.036 per million tokens
-blended at 42:1 input:output"/><circle cx="351.5" cy="226.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-12
+blended at 42:1 input:output"/><circle cx="274.2" cy="226.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-12
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="354.9" cy="225.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-13
+blended at 42:1 input:output"/><circle cx="278.8" cy="225.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-13
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="358.2" cy="221.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-14
+blended at 42:1 input:output"/><circle cx="283.4" cy="221.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-14
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="361.6" cy="225.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-15
+blended at 42:1 input:output"/><circle cx="288.0" cy="225.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-15
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="365.0" cy="225.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-16
+blended at 42:1 input:output"/><circle cx="292.6" cy="225.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-16
 $0.038 per million tokens
-blended at 42:1 input:output"/><circle cx="368.3" cy="226.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-17
+blended at 42:1 input:output"/><circle cx="297.2" cy="226.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-17
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="371.7" cy="220.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-18
+blended at 42:1 input:output"/><circle cx="301.8" cy="220.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-18
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="375.1" cy="222.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-19
+blended at 42:1 input:output"/><circle cx="306.4" cy="222.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-19
 $0.040 per million tokens
-blended at 42:1 input:output"/><circle cx="378.5" cy="222.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-20
+blended at 42:1 input:output"/><circle cx="311.0" cy="222.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-20
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="381.8" cy="221.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-21
+blended at 42:1 input:output"/><circle cx="315.6" cy="221.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-21
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="385.2" cy="221.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-22
+blended at 42:1 input:output"/><circle cx="320.2" cy="221.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-22
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="388.6" cy="217.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-23
+blended at 42:1 input:output"/><circle cx="324.8" cy="217.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-23
 $0.045 per million tokens
-blended at 42:1 input:output"/><circle cx="392.0" cy="212.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-24
+blended at 42:1 input:output"/><circle cx="329.4" cy="212.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-24
 $0.051 per million tokens
-blended at 42:1 input:output"/><circle cx="395.3" cy="223.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-25
+blended at 42:1 input:output"/><circle cx="334.0" cy="223.6" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-25
 $0.039 per million tokens
-blended at 42:1 input:output"/><circle cx="398.7" cy="219.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-26
+blended at 42:1 input:output"/><circle cx="338.6" cy="219.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-26
 $0.043 per million tokens
-blended at 42:1 input:output"/><circle cx="402.1" cy="220.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-27
+blended at 42:1 input:output"/><circle cx="343.2" cy="220.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-27
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="405.5" cy="220.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-28
+blended at 42:1 input:output"/><circle cx="347.8" cy="220.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-28
 $0.043 per million tokens
-blended at 42:1 input:output"/><circle cx="408.8" cy="221.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-29
+blended at 42:1 input:output"/><circle cx="352.4" cy="221.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-29
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="412.2" cy="224.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-30
+blended at 42:1 input:output"/><circle cx="357.0" cy="224.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-30
 $0.039 per million tokens
-blended at 42:1 input:output"/><circle cx="415.6" cy="226.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-31
+blended at 42:1 input:output"/><circle cx="361.6" cy="226.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-10-31
 $0.036 per million tokens
-blended at 42:1 input:output"/><circle cx="418.9" cy="228.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-01
+blended at 42:1 input:output"/><circle cx="366.2" cy="228.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-01
 $0.035 per million tokens
-blended at 42:1 input:output"/><circle cx="422.3" cy="225.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-02
+blended at 42:1 input:output"/><circle cx="370.8" cy="225.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-02
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="425.7" cy="226.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-03
+blended at 42:1 input:output"/><circle cx="375.4" cy="226.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-03
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="429.1" cy="229.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-04
+blended at 42:1 input:output"/><circle cx="380.0" cy="229.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-04
 $0.035 per million tokens
-blended at 42:1 input:output"/><circle cx="432.4" cy="225.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-05
+blended at 42:1 input:output"/><circle cx="384.6" cy="225.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-05
 $0.038 per million tokens
-blended at 42:1 input:output"/><circle cx="435.8" cy="226.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-06
+blended at 42:1 input:output"/><circle cx="389.2" cy="226.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-06
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="439.2" cy="207.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-07
+blended at 42:1 input:output"/><circle cx="393.8" cy="207.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-07
 $0.057 per million tokens
-blended at 42:1 input:output"/><circle cx="442.6" cy="220.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-08
+blended at 42:1 input:output"/><circle cx="398.4" cy="220.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-08
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="445.9" cy="226.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-09
+blended at 42:1 input:output"/><circle cx="403.0" cy="226.4" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-09
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="449.3" cy="225.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-10
+blended at 42:1 input:output"/><circle cx="407.6" cy="225.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-10
 $0.038 per million tokens
-blended at 42:1 input:output"/><circle cx="452.7" cy="220.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-11
+blended at 42:1 input:output"/><circle cx="412.2" cy="220.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-11
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="456.1" cy="219.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-12
+blended at 42:1 input:output"/><circle cx="416.8" cy="219.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-12
 $0.044 per million tokens
-blended at 42:1 input:output"/><circle cx="459.4" cy="212.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-13
+blended at 42:1 input:output"/><circle cx="421.4" cy="212.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-13
 $0.051 per million tokens
-blended at 42:1 input:output"/><circle cx="462.8" cy="218.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-14
+blended at 42:1 input:output"/><circle cx="426.0" cy="218.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-14
 $0.045 per million tokens
-blended at 42:1 input:output"/><circle cx="466.2" cy="220.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-15
+blended at 42:1 input:output"/><circle cx="430.6" cy="220.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-15
 $0.043 per million tokens
-blended at 42:1 input:output"/><circle cx="469.5" cy="218.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-16
+blended at 42:1 input:output"/><circle cx="435.2" cy="218.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-16
 $0.044 per million tokens
-blended at 42:1 input:output"/><circle cx="472.9" cy="219.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-17
+blended at 42:1 input:output"/><circle cx="439.8" cy="219.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-17
 $0.043 per million tokens
-blended at 42:1 input:output"/><circle cx="476.3" cy="218.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-18
+blended at 42:1 input:output"/><circle cx="444.4" cy="218.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-18
 $0.044 per million tokens
-blended at 42:1 input:output"/><circle cx="479.7" cy="219.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-19
+blended at 42:1 input:output"/><circle cx="449.0" cy="219.0" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-19
 $0.044 per million tokens
-blended at 42:1 input:output"/><circle cx="483.0" cy="220.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-20
+blended at 42:1 input:output"/><circle cx="453.6" cy="220.3" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-20
 $0.042 per million tokens
-blended at 42:1 input:output"/><circle cx="486.4" cy="221.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-21
+blended at 42:1 input:output"/><circle cx="458.2" cy="221.8" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-21
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="489.8" cy="220.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-22
+blended at 42:1 input:output"/><circle cx="462.8" cy="220.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-22
 $0.043 per million tokens
-blended at 42:1 input:output"/><circle cx="499.9" cy="221.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-25
+blended at 42:1 input:output"/><circle cx="476.6" cy="221.5" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-25
 $0.041 per million tokens
-blended at 42:1 input:output"/><circle cx="513.4" cy="228.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-29
+blended at 42:1 input:output"/><circle cx="495.0" cy="228.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-11-29
 $0.035 per million tokens
-blended at 42:1 input:output"/><circle cx="523.5" cy="223.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-02
+blended at 42:1 input:output"/><circle cx="508.8" cy="223.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-02
 $0.039 per million tokens
-blended at 42:1 input:output"/><circle cx="530.3" cy="225.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-04
+blended at 42:1 input:output"/><circle cx="518.0" cy="225.2" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-04
 $0.038 per million tokens
-blended at 42:1 input:output"/><circle cx="537.0" cy="233.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-06
+blended at 42:1 input:output"/><circle cx="527.2" cy="233.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-06
 $0.031 per million tokens
-blended at 42:1 input:output"/><circle cx="547.1" cy="229.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-09
+blended at 42:1 input:output"/><circle cx="541.0" cy="229.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-09
 $0.034 per million tokens
-blended at 42:1 input:output"/><circle cx="553.9" cy="226.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-11
+blended at 42:1 input:output"/><circle cx="550.2" cy="226.7" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-11
 $0.037 per million tokens
-blended at 42:1 input:output"/><circle cx="557.3" cy="229.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-12
+blended at 42:1 input:output"/><circle cx="554.8" cy="229.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-12
 $0.035 per million tokens
-blended at 42:1 input:output"/><circle cx="560.6" cy="228.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-13
+blended at 42:1 input:output"/><circle cx="559.4" cy="228.1" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-13
 $0.035 per million tokens
 blended at 42:1 input:output"/><circle cx="564.0" cy="227.9" r="4.2" fill="transparent" data-t="DeepSeek V4.1 Flash · 2026-12-14
 $0.036 per million tokens
-blended at 42:1 input:output"/><polyline points="192.9,239.7 199.7,228.1 203.1,226.2 206.4,229.1 209.8,230.7 213.2,227.0 216.5,223.4 219.9,218.3 223.3,219.4 226.7,220.8 230.0,220.2 233.4,221.5 236.8,213.9 240.2,216.6 243.5,210.1 246.9,208.8 250.3,207.7 253.7,206.1 257.0,205.9 260.4,206.3 263.8,207.4 267.1,207.7 273.9,212.8 277.3,208.5 280.6,204.4 284.0,208.2 287.4,210.1 290.8,209.4 294.1,212.2 297.5,217.6 300.9,208.8 304.3,203.9 307.6,204.1 311.0,203.6 314.4,205.0 317.7,206.5 321.1,205.0 324.5,206.7 327.9,201.1 331.2,200.3 334.6,205.8 338.0,202.4 341.4,209.7 344.7,208.7 348.1,211.4 351.5,212.0 354.9,211.0 358.2,210.6 361.6,201.3 365.0,209.3 368.3,206.8 371.7,211.3 375.1,206.1 378.5,205.5 381.8,201.5 385.2,206.7 388.6,206.6 392.0,206.4 395.3,205.0 398.7,204.5 402.1,203.9 405.5,209.8 408.8,208.5 412.2,209.7 415.6,212.6 418.9,212.6 422.3,212.3 425.7,214.9 429.1,211.9 432.4,210.2 435.8,209.7 439.2,210.9 442.6,211.4 445.9,211.0 449.3,212.2 452.7,212.4 456.1,209.5 459.4,208.5 462.8,209.9 466.2,209.5 469.5,210.5 472.9,209.4 476.3,208.3 479.7,205.9 483.0,205.8 486.4,213.1 489.8,214.0 499.9,212.7 513.4,201.2 523.5,203.6 530.3,208.1 537.0,212.5 547.1,210.4 553.9,215.8 557.3,218.2 560.6,222.0 564.0,220.9" fill="none" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="5,3" opacity=".9"/><circle cx="192.9" cy="239.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-26
+blended at 42:1 input:output"/><polyline points="58.0,239.7 67.2,228.1 71.8,226.2 76.4,229.1 81.0,230.7 85.6,227.0 90.2,223.4 94.8,218.3 99.4,219.4 104.0,220.8 108.6,220.2 113.2,221.5 117.8,213.9 122.4,216.6 127.0,210.1 131.6,208.8 136.2,207.7 140.8,206.1 145.4,205.9 150.0,206.3 154.6,207.4 159.2,207.7 168.4,212.8 173.0,208.5 177.6,204.4 182.2,208.2 186.8,210.1 191.4,209.4 196.0,212.2 200.6,217.6 205.2,208.8 209.8,203.9 214.4,204.1 219.0,203.6 223.6,205.0 228.2,206.5 232.8,205.0 237.4,206.7 242.0,201.1 246.6,200.3 251.2,205.8 255.8,202.4 260.4,209.7 265.0,208.7 269.6,211.4 274.2,212.0 278.8,211.0 283.4,210.6 288.0,201.3 292.6,209.3 297.2,206.8 301.8,211.3 306.4,206.1 311.0,205.5 315.6,201.5 320.2,206.7 324.8,206.6 329.4,206.4 334.0,205.0 338.6,204.5 343.2,203.9 347.8,209.8 352.4,208.5 357.0,209.7 361.6,212.6 366.2,212.6 370.8,212.3 375.4,214.9 380.0,211.9 384.6,210.2 389.2,209.7 393.8,210.9 398.4,211.4 403.0,211.0 407.6,212.2 412.2,212.4 416.8,209.5 421.4,208.5 426.0,209.9 430.6,209.5 435.2,210.5 439.8,209.4 444.4,208.3 449.0,205.9 453.6,205.8 458.2,213.1 462.8,214.0 476.6,212.7 495.0,201.2 508.8,203.6 518.0,208.1 527.2,212.5 541.0,210.4 550.2,215.8 554.8,218.2 559.4,222.0 564.0,220.9" fill="none" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="5,3" opacity=".9"/><circle cx="58.0" cy="239.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-26
 $0.027 per million tokens
-blended at 40:1 input:output"/><circle cx="199.7" cy="228.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-28
+blended at 40:1 input:output"/><circle cx="67.2" cy="228.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-28
 $0.035 per million tokens
-blended at 40:1 input:output"/><circle cx="203.1" cy="226.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-29
+blended at 40:1 input:output"/><circle cx="71.8" cy="226.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-29
 $0.037 per million tokens
-blended at 40:1 input:output"/><circle cx="206.4" cy="229.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-30
+blended at 40:1 input:output"/><circle cx="76.4" cy="229.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-30
 $0.035 per million tokens
-blended at 40:1 input:output"/><circle cx="209.8" cy="230.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-31
+blended at 40:1 input:output"/><circle cx="81.0" cy="230.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-08-31
 $0.033 per million tokens
-blended at 40:1 input:output"/><circle cx="213.2" cy="227.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-01
+blended at 40:1 input:output"/><circle cx="85.6" cy="227.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-01
 $0.036 per million tokens
-blended at 40:1 input:output"/><circle cx="216.5" cy="223.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-02
+blended at 40:1 input:output"/><circle cx="90.2" cy="223.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-02
 $0.039 per million tokens
-blended at 40:1 input:output"/><circle cx="219.9" cy="218.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-03
+blended at 40:1 input:output"/><circle cx="94.8" cy="218.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-03
 $0.044 per million tokens
-blended at 40:1 input:output"/><circle cx="223.3" cy="219.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-04
+blended at 40:1 input:output"/><circle cx="99.4" cy="219.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-04
 $0.043 per million tokens
-blended at 40:1 input:output"/><circle cx="226.7" cy="220.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-05
+blended at 40:1 input:output"/><circle cx="104.0" cy="220.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-05
 $0.042 per million tokens
-blended at 40:1 input:output"/><circle cx="230.0" cy="220.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-06
+blended at 40:1 input:output"/><circle cx="108.6" cy="220.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-06
 $0.042 per million tokens
-blended at 40:1 input:output"/><circle cx="233.4" cy="221.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-07
+blended at 40:1 input:output"/><circle cx="113.2" cy="221.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-07
 $0.041 per million tokens
-blended at 40:1 input:output"/><circle cx="236.8" cy="213.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-08
+blended at 40:1 input:output"/><circle cx="117.8" cy="213.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-08
 $0.049 per million tokens
-blended at 40:1 input:output"/><circle cx="240.2" cy="216.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-09
+blended at 40:1 input:output"/><circle cx="122.4" cy="216.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-09
 $0.046 per million tokens
-blended at 40:1 input:output"/><circle cx="243.5" cy="210.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-10
+blended at 40:1 input:output"/><circle cx="127.0" cy="210.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-10
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="246.9" cy="208.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-11
+blended at 40:1 input:output"/><circle cx="131.6" cy="208.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-11
 $0.055 per million tokens
-blended at 40:1 input:output"/><circle cx="250.3" cy="207.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-12
+blended at 40:1 input:output"/><circle cx="136.2" cy="207.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-12
 $0.057 per million tokens
-blended at 40:1 input:output"/><circle cx="253.7" cy="206.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-13
+blended at 40:1 input:output"/><circle cx="140.8" cy="206.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-13
 $0.059 per million tokens
-blended at 40:1 input:output"/><circle cx="257.0" cy="205.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-14
+blended at 40:1 input:output"/><circle cx="145.4" cy="205.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-14
 $0.059 per million tokens
-blended at 40:1 input:output"/><circle cx="260.4" cy="206.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-15
+blended at 40:1 input:output"/><circle cx="150.0" cy="206.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-15
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="263.8" cy="207.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-16
+blended at 40:1 input:output"/><circle cx="154.6" cy="207.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-16
 $0.057 per million tokens
-blended at 40:1 input:output"/><circle cx="267.1" cy="207.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-17
+blended at 40:1 input:output"/><circle cx="159.2" cy="207.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-17
 $0.057 per million tokens
-blended at 40:1 input:output"/><circle cx="273.9" cy="212.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-19
+blended at 40:1 input:output"/><circle cx="168.4" cy="212.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-19
 $0.050 per million tokens
-blended at 40:1 input:output"/><circle cx="277.3" cy="208.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-20
+blended at 40:1 input:output"/><circle cx="173.0" cy="208.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-20
 $0.056 per million tokens
-blended at 40:1 input:output"/><circle cx="280.6" cy="204.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-21
+blended at 40:1 input:output"/><circle cx="177.6" cy="204.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-21
 $0.061 per million tokens
-blended at 40:1 input:output"/><circle cx="284.0" cy="208.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-22
+blended at 40:1 input:output"/><circle cx="182.2" cy="208.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-22
 $0.056 per million tokens
-blended at 40:1 input:output"/><circle cx="287.4" cy="210.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-23
+blended at 40:1 input:output"/><circle cx="186.8" cy="210.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-23
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="290.8" cy="209.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-24
+blended at 40:1 input:output"/><circle cx="191.4" cy="209.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-24
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="294.1" cy="212.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-25
+blended at 40:1 input:output"/><circle cx="196.0" cy="212.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-25
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="297.5" cy="217.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-26
+blended at 40:1 input:output"/><circle cx="200.6" cy="217.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-26
 $0.045 per million tokens
-blended at 40:1 input:output"/><circle cx="300.9" cy="208.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-27
+blended at 40:1 input:output"/><circle cx="205.2" cy="208.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-27
 $0.055 per million tokens
-blended at 40:1 input:output"/><circle cx="304.3" cy="203.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-28
+blended at 40:1 input:output"/><circle cx="209.8" cy="203.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-28
 $0.062 per million tokens
-blended at 40:1 input:output"/><circle cx="307.6" cy="204.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-29
+blended at 40:1 input:output"/><circle cx="214.4" cy="204.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-29
 $0.061 per million tokens
-blended at 40:1 input:output"/><circle cx="311.0" cy="203.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-30
+blended at 40:1 input:output"/><circle cx="219.0" cy="203.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-09-30
 $0.062 per million tokens
-blended at 40:1 input:output"/><circle cx="314.4" cy="205.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-01
+blended at 40:1 input:output"/><circle cx="223.6" cy="205.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-01
 $0.060 per million tokens
-blended at 40:1 input:output"/><circle cx="317.7" cy="206.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-02
+blended at 40:1 input:output"/><circle cx="228.2" cy="206.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-02
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="321.1" cy="205.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-03
+blended at 40:1 input:output"/><circle cx="232.8" cy="205.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-03
 $0.060 per million tokens
-blended at 40:1 input:output"/><circle cx="324.5" cy="206.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-04
+blended at 40:1 input:output"/><circle cx="237.4" cy="206.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-04
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="327.9" cy="201.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-05
+blended at 40:1 input:output"/><circle cx="242.0" cy="201.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-05
 $0.066 per million tokens
-blended at 40:1 input:output"/><circle cx="331.2" cy="200.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-06
+blended at 40:1 input:output"/><circle cx="246.6" cy="200.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-06
 $0.067 per million tokens
-blended at 40:1 input:output"/><circle cx="334.6" cy="205.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-07
+blended at 40:1 input:output"/><circle cx="251.2" cy="205.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-07
 $0.059 per million tokens
-blended at 40:1 input:output"/><circle cx="338.0" cy="202.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-08
+blended at 40:1 input:output"/><circle cx="255.8" cy="202.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-08
 $0.064 per million tokens
-blended at 40:1 input:output"/><circle cx="341.4" cy="209.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-09
+blended at 40:1 input:output"/><circle cx="260.4" cy="209.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-09
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="344.7" cy="208.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-10
+blended at 40:1 input:output"/><circle cx="265.0" cy="208.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-10
 $0.055 per million tokens
-blended at 40:1 input:output"/><circle cx="348.1" cy="211.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-11
+blended at 40:1 input:output"/><circle cx="269.6" cy="211.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-11
 $0.052 per million tokens
-blended at 40:1 input:output"/><circle cx="351.5" cy="212.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-12
+blended at 40:1 input:output"/><circle cx="274.2" cy="212.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-12
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="354.9" cy="211.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-13
+blended at 40:1 input:output"/><circle cx="278.8" cy="211.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-13
 $0.052 per million tokens
-blended at 40:1 input:output"/><circle cx="358.2" cy="210.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-14
+blended at 40:1 input:output"/><circle cx="283.4" cy="210.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-14
 $0.053 per million tokens
-blended at 40:1 input:output"/><circle cx="361.6" cy="201.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-15
+blended at 40:1 input:output"/><circle cx="288.0" cy="201.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-15
 $0.066 per million tokens
-blended at 40:1 input:output"/><circle cx="365.0" cy="209.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-16
+blended at 40:1 input:output"/><circle cx="292.6" cy="209.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-16
 $0.055 per million tokens
-blended at 40:1 input:output"/><circle cx="368.3" cy="206.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-17
+blended at 40:1 input:output"/><circle cx="297.2" cy="206.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-17
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="371.7" cy="211.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-18
+blended at 40:1 input:output"/><circle cx="301.8" cy="211.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-18
 $0.052 per million tokens
-blended at 40:1 input:output"/><circle cx="375.1" cy="206.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-19
+blended at 40:1 input:output"/><circle cx="306.4" cy="206.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-19
 $0.059 per million tokens
-blended at 40:1 input:output"/><circle cx="378.5" cy="205.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-20
+blended at 40:1 input:output"/><circle cx="311.0" cy="205.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-20
 $0.060 per million tokens
-blended at 40:1 input:output"/><circle cx="381.8" cy="201.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-21
+blended at 40:1 input:output"/><circle cx="315.6" cy="201.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-21
 $0.065 per million tokens
-blended at 40:1 input:output"/><circle cx="385.2" cy="206.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-22
+blended at 40:1 input:output"/><circle cx="320.2" cy="206.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-22
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="388.6" cy="206.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-23
+blended at 40:1 input:output"/><circle cx="324.8" cy="206.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-23
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="392.0" cy="206.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-24
+blended at 40:1 input:output"/><circle cx="329.4" cy="206.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-24
 $0.058 per million tokens
-blended at 40:1 input:output"/><circle cx="395.3" cy="205.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-25
+blended at 40:1 input:output"/><circle cx="334.0" cy="205.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-25
 $0.060 per million tokens
-blended at 40:1 input:output"/><circle cx="398.7" cy="204.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-26
+blended at 40:1 input:output"/><circle cx="338.6" cy="204.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-26
 $0.061 per million tokens
-blended at 40:1 input:output"/><circle cx="402.1" cy="203.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-27
+blended at 40:1 input:output"/><circle cx="343.2" cy="203.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-27
 $0.062 per million tokens
-blended at 40:1 input:output"/><circle cx="405.5" cy="209.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-28
+blended at 40:1 input:output"/><circle cx="347.8" cy="209.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-28
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="408.8" cy="208.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-29
+blended at 40:1 input:output"/><circle cx="352.4" cy="208.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-29
 $0.056 per million tokens
-blended at 40:1 input:output"/><circle cx="412.2" cy="209.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-30
+blended at 40:1 input:output"/><circle cx="357.0" cy="209.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-30
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="415.6" cy="212.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-31
+blended at 40:1 input:output"/><circle cx="361.6" cy="212.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-10-31
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="418.9" cy="212.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-01
+blended at 40:1 input:output"/><circle cx="366.2" cy="212.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-01
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="422.3" cy="212.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-02
+blended at 40:1 input:output"/><circle cx="370.8" cy="212.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-02
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="425.7" cy="214.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-03
+blended at 40:1 input:output"/><circle cx="375.4" cy="214.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-03
 $0.048 per million tokens
-blended at 40:1 input:output"/><circle cx="429.1" cy="211.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-04
+blended at 40:1 input:output"/><circle cx="380.0" cy="211.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-04
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="432.4" cy="210.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-05
+blended at 40:1 input:output"/><circle cx="384.6" cy="210.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-05
 $0.053 per million tokens
-blended at 40:1 input:output"/><circle cx="435.8" cy="209.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-06
+blended at 40:1 input:output"/><circle cx="389.2" cy="209.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-06
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="439.2" cy="210.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-07
+blended at 40:1 input:output"/><circle cx="393.8" cy="210.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-07
 $0.053 per million tokens
-blended at 40:1 input:output"/><circle cx="442.6" cy="211.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-08
+blended at 40:1 input:output"/><circle cx="398.4" cy="211.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-08
 $0.052 per million tokens
-blended at 40:1 input:output"/><circle cx="445.9" cy="211.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-09
+blended at 40:1 input:output"/><circle cx="403.0" cy="211.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-09
 $0.052 per million tokens
-blended at 40:1 input:output"/><circle cx="449.3" cy="212.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-10
+blended at 40:1 input:output"/><circle cx="407.6" cy="212.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-10
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="452.7" cy="212.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-11
+blended at 40:1 input:output"/><circle cx="412.2" cy="212.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-11
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="456.1" cy="209.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-12
+blended at 40:1 input:output"/><circle cx="416.8" cy="209.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-12
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="459.4" cy="208.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-13
+blended at 40:1 input:output"/><circle cx="421.4" cy="208.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-13
 $0.056 per million tokens
-blended at 40:1 input:output"/><circle cx="462.8" cy="209.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-14
+blended at 40:1 input:output"/><circle cx="426.0" cy="209.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-14
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="466.2" cy="209.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-15
+blended at 40:1 input:output"/><circle cx="430.6" cy="209.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-15
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="469.5" cy="210.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-16
+blended at 40:1 input:output"/><circle cx="435.2" cy="210.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-16
 $0.053 per million tokens
-blended at 40:1 input:output"/><circle cx="472.9" cy="209.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-17
+blended at 40:1 input:output"/><circle cx="439.8" cy="209.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-17
 $0.054 per million tokens
-blended at 40:1 input:output"/><circle cx="476.3" cy="208.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-18
+blended at 40:1 input:output"/><circle cx="444.4" cy="208.3" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-18
 $0.056 per million tokens
-blended at 40:1 input:output"/><circle cx="479.7" cy="205.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-19
+blended at 40:1 input:output"/><circle cx="449.0" cy="205.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-19
 $0.059 per million tokens
-blended at 40:1 input:output"/><circle cx="483.0" cy="205.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-20
+blended at 40:1 input:output"/><circle cx="453.6" cy="205.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-20
 $0.059 per million tokens
-blended at 40:1 input:output"/><circle cx="486.4" cy="213.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-21
+blended at 40:1 input:output"/><circle cx="458.2" cy="213.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-21
 $0.050 per million tokens
-blended at 40:1 input:output"/><circle cx="489.8" cy="214.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-22
+blended at 40:1 input:output"/><circle cx="462.8" cy="214.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-22
 $0.049 per million tokens
-blended at 40:1 input:output"/><circle cx="499.9" cy="212.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-25
+blended at 40:1 input:output"/><circle cx="476.6" cy="212.7" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-25
 $0.050 per million tokens
-blended at 40:1 input:output"/><circle cx="513.4" cy="201.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-29
+blended at 40:1 input:output"/><circle cx="495.0" cy="201.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-11-29
 $0.066 per million tokens
-blended at 40:1 input:output"/><circle cx="523.5" cy="203.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-02
+blended at 40:1 input:output"/><circle cx="508.8" cy="203.6" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-02
 $0.062 per million tokens
-blended at 40:1 input:output"/><circle cx="530.3" cy="208.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-04
+blended at 40:1 input:output"/><circle cx="518.0" cy="208.1" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-04
 $0.056 per million tokens
-blended at 40:1 input:output"/><circle cx="537.0" cy="212.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-06
+blended at 40:1 input:output"/><circle cx="527.2" cy="212.5" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-06
 $0.051 per million tokens
-blended at 40:1 input:output"/><circle cx="547.1" cy="210.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-09
+blended at 40:1 input:output"/><circle cx="541.0" cy="210.4" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-09
 $0.053 per million tokens
-blended at 40:1 input:output"/><circle cx="553.9" cy="215.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-11
+blended at 40:1 input:output"/><circle cx="550.2" cy="215.8" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-11
 $0.047 per million tokens
-blended at 40:1 input:output"/><circle cx="557.3" cy="218.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-12
+blended at 40:1 input:output"/><circle cx="554.8" cy="218.2" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-12
 $0.044 per million tokens
-blended at 40:1 input:output"/><circle cx="560.6" cy="222.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-13
+blended at 40:1 input:output"/><circle cx="559.4" cy="222.0" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-13
 $0.041 per million tokens
 blended at 40:1 input:output"/><circle cx="564.0" cy="220.9" r="4.2" fill="transparent" data-t="GLM 5.3 Flash · 2026-12-14
 $0.042 per million tokens
-blended at 40:1 input:output"/><polyline points="287.4,82.4 290.8,83.3 294.1,72.6 297.5,72.5 300.9,79.3 304.3,82.5 307.6,75.6 311.0,73.2 314.4,75.9 317.7,73.7 321.1,87.8 324.5,85.0 327.9,83.8 331.2,91.9 334.6,85.3 338.0,79.6 341.4,87.4 344.7,87.7 348.1,89.2 351.5,91.1 354.9,91.4 358.2,90.3 361.6,92.6 365.0,87.8 368.3,91.0 371.7,92.6 375.1,92.5 378.5,92.8 381.8,94.8 385.2,94.1 388.6,97.0 392.0,96.2 395.3,89.1 398.7,88.1 402.1,88.6 405.5,86.5 408.8,87.4 412.2,88.6 415.6,85.7 418.9,88.2 422.3,87.8 425.7,90.9 429.1,91.4 432.4,88.0 435.8,90.3 439.2,76.4 442.6,86.3 445.9,86.9 449.3,87.0 452.7,89.2 456.1,87.6 459.4,89.5 462.8,88.4 466.2,88.4 469.5,92.7 472.9,89.0 476.3,92.1 479.7,90.2 483.0,90.0 486.4,91.1 489.8,84.7 499.9,91.1 513.4,92.4 523.5,94.9 530.3,91.3 537.0,98.5 547.1,98.5 553.9,98.2 557.3,104.5 560.6,99.2 564.0,95.8" fill="none" stroke="#0B6374" stroke-width="1.7" stroke-dasharray="5,3" opacity=".9"/><circle cx="287.4" cy="82.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-23
+blended at 40:1 input:output"/><polyline points="186.8,82.4 191.4,83.3 196.0,72.6 200.6,72.5 205.2,79.3 209.8,82.5 214.4,75.6 219.0,73.2 223.6,75.9 228.2,73.7 232.8,87.8 237.4,85.0 242.0,83.8 246.6,91.9 251.2,85.3 255.8,79.6 260.4,87.4 265.0,87.7 269.6,89.2 274.2,91.1 278.8,91.4 283.4,90.3 288.0,92.6 292.6,87.8 297.2,91.0 301.8,92.6 306.4,92.5 311.0,92.8 315.6,94.8 320.2,94.1 324.8,97.0 329.4,96.2 334.0,89.1 338.6,88.1 343.2,88.6 347.8,86.5 352.4,87.4 357.0,88.6 361.6,85.7 366.2,88.2 370.8,87.8 375.4,90.9 380.0,91.4 384.6,88.0 389.2,90.3 393.8,76.4 398.4,86.3 403.0,86.9 407.6,87.0 412.2,89.2 416.8,87.6 421.4,89.5 426.0,88.4 430.6,88.4 435.2,92.7 439.8,89.0 444.4,92.1 449.0,90.2 453.6,90.0 458.2,91.1 462.8,84.7 476.6,91.1 495.0,92.4 508.8,94.9 518.0,91.3 527.2,98.5 541.0,98.5 550.2,98.2 554.8,104.5 559.4,99.2 564.0,95.8" fill="none" stroke="#0B6374" stroke-width="1.7" stroke-dasharray="5,3" opacity=".9"/><circle cx="186.8" cy="82.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-23
 $1.004 per million tokens
-blended at 133:1 input:output"/><circle cx="290.8" cy="83.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-24
+blended at 133:1 input:output"/><circle cx="191.4" cy="83.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-24
 $0.984 per million tokens
-blended at 133:1 input:output"/><circle cx="294.1" cy="72.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-25
+blended at 133:1 input:output"/><circle cx="196.0" cy="72.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-25
 $1.258 per million tokens
-blended at 133:1 input:output"/><circle cx="297.5" cy="72.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-26
+blended at 133:1 input:output"/><circle cx="200.6" cy="72.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-26
 $1.260 per million tokens
-blended at 133:1 input:output"/><circle cx="300.9" cy="79.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-27
+blended at 133:1 input:output"/><circle cx="205.2" cy="79.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-27
 $1.077 per million tokens
-blended at 133:1 input:output"/><circle cx="304.3" cy="82.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-28
+blended at 133:1 input:output"/><circle cx="209.8" cy="82.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-28
 $1.002 per million tokens
-blended at 133:1 input:output"/><circle cx="307.6" cy="75.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-29
+blended at 133:1 input:output"/><circle cx="214.4" cy="75.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-29
 $1.173 per million tokens
-blended at 133:1 input:output"/><circle cx="311.0" cy="73.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-30
+blended at 133:1 input:output"/><circle cx="219.0" cy="73.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-09-30
 $1.238 per million tokens
-blended at 133:1 input:output"/><circle cx="314.4" cy="75.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-01
+blended at 133:1 input:output"/><circle cx="223.6" cy="75.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-01
 $1.165 per million tokens
-blended at 133:1 input:output"/><circle cx="317.7" cy="73.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-02
+blended at 133:1 input:output"/><circle cx="228.2" cy="73.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-02
 $1.225 per million tokens
-blended at 133:1 input:output"/><circle cx="321.1" cy="87.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-03
+blended at 133:1 input:output"/><circle cx="232.8" cy="87.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-03
 $0.886 per million tokens
-blended at 133:1 input:output"/><circle cx="324.5" cy="85.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-04
+blended at 133:1 input:output"/><circle cx="237.4" cy="85.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-04
 $0.946 per million tokens
-blended at 133:1 input:output"/><circle cx="327.9" cy="83.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-05
+blended at 133:1 input:output"/><circle cx="242.0" cy="83.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-05
 $0.973 per million tokens
-blended at 133:1 input:output"/><circle cx="331.2" cy="91.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-06
+blended at 133:1 input:output"/><circle cx="246.6" cy="91.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-06
 $0.807 per million tokens
-blended at 133:1 input:output"/><circle cx="334.6" cy="85.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-07
+blended at 133:1 input:output"/><circle cx="251.2" cy="85.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-07
 $0.939 per million tokens
-blended at 133:1 input:output"/><circle cx="338.0" cy="79.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-08
+blended at 133:1 input:output"/><circle cx="255.8" cy="79.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-08
 $1.071 per million tokens
-blended at 133:1 input:output"/><circle cx="341.4" cy="87.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-09
+blended at 133:1 input:output"/><circle cx="260.4" cy="87.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-09
 $0.894 per million tokens
-blended at 133:1 input:output"/><circle cx="344.7" cy="87.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-10
+blended at 133:1 input:output"/><circle cx="265.0" cy="87.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-10
 $0.888 per million tokens
-blended at 133:1 input:output"/><circle cx="348.1" cy="89.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-11
+blended at 133:1 input:output"/><circle cx="269.6" cy="89.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-11
 $0.859 per million tokens
-blended at 133:1 input:output"/><circle cx="351.5" cy="91.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-12
+blended at 133:1 input:output"/><circle cx="274.2" cy="91.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-12
 $0.822 per million tokens
-blended at 133:1 input:output"/><circle cx="354.9" cy="91.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-13
+blended at 133:1 input:output"/><circle cx="278.8" cy="91.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-13
 $0.816 per million tokens
-blended at 133:1 input:output"/><circle cx="358.2" cy="90.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-14
+blended at 133:1 input:output"/><circle cx="283.4" cy="90.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-14
 $0.837 per million tokens
-blended at 133:1 input:output"/><circle cx="361.6" cy="92.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-15
+blended at 133:1 input:output"/><circle cx="288.0" cy="92.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-15
 $0.795 per million tokens
-blended at 133:1 input:output"/><circle cx="365.0" cy="87.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-16
+blended at 133:1 input:output"/><circle cx="292.6" cy="87.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-16
 $0.887 per million tokens
-blended at 133:1 input:output"/><circle cx="368.3" cy="91.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-17
+blended at 133:1 input:output"/><circle cx="297.2" cy="91.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-17
 $0.825 per million tokens
-blended at 133:1 input:output"/><circle cx="371.7" cy="92.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-18
+blended at 133:1 input:output"/><circle cx="301.8" cy="92.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-18
 $0.794 per million tokens
-blended at 133:1 input:output"/><circle cx="375.1" cy="92.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-19
+blended at 133:1 input:output"/><circle cx="306.4" cy="92.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-19
 $0.796 per million tokens
-blended at 133:1 input:output"/><circle cx="378.5" cy="92.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-20
+blended at 133:1 input:output"/><circle cx="311.0" cy="92.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-20
 $0.790 per million tokens
-blended at 133:1 input:output"/><circle cx="381.8" cy="94.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-21
+blended at 133:1 input:output"/><circle cx="315.6" cy="94.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-21
 $0.755 per million tokens
-blended at 133:1 input:output"/><circle cx="385.2" cy="94.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-22
+blended at 133:1 input:output"/><circle cx="320.2" cy="94.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-22
 $0.767 per million tokens
-blended at 133:1 input:output"/><circle cx="388.6" cy="97.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-23
+blended at 133:1 input:output"/><circle cx="324.8" cy="97.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-23
 $0.718 per million tokens
-blended at 133:1 input:output"/><circle cx="392.0" cy="96.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-24
+blended at 133:1 input:output"/><circle cx="329.4" cy="96.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-24
 $0.732 per million tokens
-blended at 133:1 input:output"/><circle cx="395.3" cy="89.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-25
+blended at 133:1 input:output"/><circle cx="334.0" cy="89.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-25
 $0.860 per million tokens
-blended at 133:1 input:output"/><circle cx="398.7" cy="88.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-26
+blended at 133:1 input:output"/><circle cx="338.6" cy="88.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-26
 $0.880 per million tokens
-blended at 133:1 input:output"/><circle cx="402.1" cy="88.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-27
+blended at 133:1 input:output"/><circle cx="343.2" cy="88.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-27
 $0.870 per million tokens
-blended at 133:1 input:output"/><circle cx="405.5" cy="86.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-28
+blended at 133:1 input:output"/><circle cx="347.8" cy="86.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-28
 $0.913 per million tokens
-blended at 133:1 input:output"/><circle cx="408.8" cy="87.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-29
+blended at 133:1 input:output"/><circle cx="352.4" cy="87.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-29
 $0.895 per million tokens
-blended at 133:1 input:output"/><circle cx="412.2" cy="88.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-30
+blended at 133:1 input:output"/><circle cx="357.0" cy="88.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-30
 $0.870 per million tokens
-blended at 133:1 input:output"/><circle cx="415.6" cy="85.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-31
+blended at 133:1 input:output"/><circle cx="361.6" cy="85.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-10-31
 $0.930 per million tokens
-blended at 133:1 input:output"/><circle cx="418.9" cy="88.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-01
+blended at 133:1 input:output"/><circle cx="366.2" cy="88.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-01
 $0.878 per million tokens
-blended at 133:1 input:output"/><circle cx="422.3" cy="87.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-02
+blended at 133:1 input:output"/><circle cx="370.8" cy="87.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-02
 $0.887 per million tokens
-blended at 133:1 input:output"/><circle cx="425.7" cy="90.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-03
+blended at 133:1 input:output"/><circle cx="375.4" cy="90.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-03
 $0.825 per million tokens
-blended at 133:1 input:output"/><circle cx="429.1" cy="91.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-04
+blended at 133:1 input:output"/><circle cx="380.0" cy="91.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-04
 $0.817 per million tokens
-blended at 133:1 input:output"/><circle cx="432.4" cy="88.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-05
+blended at 133:1 input:output"/><circle cx="384.6" cy="88.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-05
 $0.882 per million tokens
-blended at 133:1 input:output"/><circle cx="435.8" cy="90.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-06
+blended at 133:1 input:output"/><circle cx="389.2" cy="90.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-06
 $0.837 per million tokens
-blended at 133:1 input:output"/><circle cx="439.2" cy="76.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-07
+blended at 133:1 input:output"/><circle cx="393.8" cy="76.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-07
 $1.151 per million tokens
-blended at 133:1 input:output"/><circle cx="442.6" cy="86.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-08
+blended at 133:1 input:output"/><circle cx="398.4" cy="86.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-08
 $0.918 per million tokens
-blended at 133:1 input:output"/><circle cx="445.9" cy="86.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-09
+blended at 133:1 input:output"/><circle cx="403.0" cy="86.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-09
 $0.906 per million tokens
-blended at 133:1 input:output"/><circle cx="449.3" cy="87.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-10
+blended at 133:1 input:output"/><circle cx="407.6" cy="87.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-10
 $0.902 per million tokens
-blended at 133:1 input:output"/><circle cx="452.7" cy="89.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-11
+blended at 133:1 input:output"/><circle cx="412.2" cy="89.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-11
 $0.859 per million tokens
-blended at 133:1 input:output"/><circle cx="456.1" cy="87.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-12
+blended at 133:1 input:output"/><circle cx="416.8" cy="87.6" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-12
 $0.891 per million tokens
-blended at 133:1 input:output"/><circle cx="459.4" cy="89.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-13
+blended at 133:1 input:output"/><circle cx="421.4" cy="89.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-13
 $0.852 per million tokens
-blended at 133:1 input:output"/><circle cx="462.8" cy="88.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-14
+blended at 133:1 input:output"/><circle cx="426.0" cy="88.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-14
 $0.874 per million tokens
-blended at 133:1 input:output"/><circle cx="466.2" cy="88.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-15
+blended at 133:1 input:output"/><circle cx="430.6" cy="88.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-15
 $0.875 per million tokens
-blended at 133:1 input:output"/><circle cx="469.5" cy="92.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-16
+blended at 133:1 input:output"/><circle cx="435.2" cy="92.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-16
 $0.792 per million tokens
-blended at 133:1 input:output"/><circle cx="472.9" cy="89.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-17
+blended at 133:1 input:output"/><circle cx="439.8" cy="89.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-17
 $0.863 per million tokens
-blended at 133:1 input:output"/><circle cx="476.3" cy="92.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-18
+blended at 133:1 input:output"/><circle cx="444.4" cy="92.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-18
 $0.803 per million tokens
-blended at 133:1 input:output"/><circle cx="479.7" cy="90.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-19
+blended at 133:1 input:output"/><circle cx="449.0" cy="90.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-19
 $0.840 per million tokens
-blended at 133:1 input:output"/><circle cx="483.0" cy="90.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-20
+blended at 133:1 input:output"/><circle cx="453.6" cy="90.0" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-20
 $0.842 per million tokens
-blended at 133:1 input:output"/><circle cx="486.4" cy="91.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-21
+blended at 133:1 input:output"/><circle cx="458.2" cy="91.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-21
 $0.822 per million tokens
-blended at 133:1 input:output"/><circle cx="489.8" cy="84.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-22
+blended at 133:1 input:output"/><circle cx="462.8" cy="84.7" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-22
 $0.953 per million tokens
-blended at 133:1 input:output"/><circle cx="499.9" cy="91.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-25
+blended at 133:1 input:output"/><circle cx="476.6" cy="91.1" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-25
 $0.822 per million tokens
-blended at 133:1 input:output"/><circle cx="513.4" cy="92.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-29
+blended at 133:1 input:output"/><circle cx="495.0" cy="92.4" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-11-29
 $0.797 per million tokens
-blended at 133:1 input:output"/><circle cx="523.5" cy="94.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-02
+blended at 133:1 input:output"/><circle cx="508.8" cy="94.9" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-02
 $0.753 per million tokens
-blended at 133:1 input:output"/><circle cx="530.3" cy="91.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-04
+blended at 133:1 input:output"/><circle cx="518.0" cy="91.3" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-04
 $0.818 per million tokens
-blended at 133:1 input:output"/><circle cx="537.0" cy="98.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-06
+blended at 133:1 input:output"/><circle cx="527.2" cy="98.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-06
 $0.693 per million tokens
-blended at 133:1 input:output"/><circle cx="547.1" cy="98.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-09
+blended at 133:1 input:output"/><circle cx="541.0" cy="98.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-09
 $0.693 per million tokens
-blended at 133:1 input:output"/><circle cx="553.9" cy="98.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-11
+blended at 133:1 input:output"/><circle cx="550.2" cy="98.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-11
 $0.699 per million tokens
-blended at 133:1 input:output"/><circle cx="557.3" cy="104.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-12
+blended at 133:1 input:output"/><circle cx="554.8" cy="104.5" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-12
 $0.605 per million tokens
-blended at 133:1 input:output"/><circle cx="560.6" cy="99.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-13
+blended at 133:1 input:output"/><circle cx="559.4" cy="99.2" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-13
 $0.682 per million tokens
 blended at 133:1 input:output"/><circle cx="564.0" cy="95.8" r="4.2" fill="transparent" data-t="Claude Opus 5.5 · 2026-12-14
 $0.738 per million tokens
-blended at 133:1 input:output"/><polyline points="287.4,209.5 290.8,210.4 294.1,206.1 297.5,209.6 300.9,214.6 304.3,212.3 307.6,210.0 311.0,214.1 314.4,215.8 317.7,210.0 321.1,209.5 324.5,211.9 327.9,204.7 331.2,209.2 334.6,209.5 338.0,213.6 341.4,210.0 344.7,208.9 348.1,210.2 351.5,206.9 354.9,210.1 358.2,210.5 361.6,206.6 365.0,205.5 368.3,208.3 371.7,207.5 375.1,202.9 378.5,206.0 381.8,204.6 385.2,203.8 388.6,210.4 392.0,217.0 395.3,214.5 398.7,214.6 402.1,200.9 405.5,209.2 408.8,217.6 412.2,211.6 415.6,204.0 418.9,207.3 422.3,206.1 425.7,206.3 429.1,205.8 432.4,202.2 435.8,204.1 439.2,201.7 442.6,202.0 445.9,201.6 449.3,202.5 452.7,204.1 456.1,203.1 459.4,206.0 462.8,202.9 466.2,205.6 469.5,204.0 472.9,207.8 476.3,208.9 479.7,211.0 483.0,207.3 486.4,205.1 489.8,203.6 499.9,204.7 513.4,205.5 523.5,206.1 530.3,206.8 537.0,204.3 547.1,204.4 553.9,206.7 557.3,205.8 560.6,209.4 564.0,208.0" fill="none" stroke="#B05C1F" stroke-width="1.7" stroke-dasharray="5,3" opacity=".9"/><circle cx="287.4" cy="209.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-23
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="290.8" cy="210.4" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-24
-$0.053 per million tokens
-blended at 24:1 input:output"/><circle cx="294.1" cy="206.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-25
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="297.5" cy="209.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-26
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="300.9" cy="214.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-27
-$0.048 per million tokens
-blended at 24:1 input:output"/><circle cx="304.3" cy="212.3" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-28
-$0.051 per million tokens
-blended at 24:1 input:output"/><circle cx="307.6" cy="210.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-29
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="311.0" cy="214.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-09-30
-$0.049 per million tokens
-blended at 24:1 input:output"/><circle cx="314.4" cy="215.8" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-01
-$0.047 per million tokens
-blended at 24:1 input:output"/><circle cx="317.7" cy="210.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-02
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="321.1" cy="209.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-03
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="324.5" cy="211.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-04
-$0.051 per million tokens
-blended at 24:1 input:output"/><circle cx="327.9" cy="204.7" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-05
-$0.061 per million tokens
-blended at 24:1 input:output"/><circle cx="331.2" cy="209.2" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-06
-$0.055 per million tokens
-blended at 24:1 input:output"/><circle cx="334.6" cy="209.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-07
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="338.0" cy="213.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-08
-$0.049 per million tokens
-blended at 24:1 input:output"/><circle cx="341.4" cy="210.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-09
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="344.7" cy="208.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-10
-$0.055 per million tokens
-blended at 24:1 input:output"/><circle cx="348.1" cy="210.2" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-11
-$0.053 per million tokens
-blended at 24:1 input:output"/><circle cx="351.5" cy="206.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-12
-$0.058 per million tokens
-blended at 24:1 input:output"/><circle cx="354.9" cy="210.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-13
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="358.2" cy="210.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-14
-$0.053 per million tokens
-blended at 24:1 input:output"/><circle cx="361.6" cy="206.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-15
-$0.058 per million tokens
-blended at 24:1 input:output"/><circle cx="365.0" cy="205.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-16
-$0.060 per million tokens
-blended at 24:1 input:output"/><circle cx="368.3" cy="208.3" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-17
-$0.056 per million tokens
-blended at 24:1 input:output"/><circle cx="371.7" cy="207.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-18
-$0.057 per million tokens
-blended at 24:1 input:output"/><circle cx="375.1" cy="202.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-19
-$0.063 per million tokens
-blended at 24:1 input:output"/><circle cx="378.5" cy="206.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-20
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="381.8" cy="204.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-21
-$0.061 per million tokens
-blended at 24:1 input:output"/><circle cx="385.2" cy="203.8" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-22
-$0.062 per million tokens
-blended at 24:1 input:output"/><circle cx="388.6" cy="210.4" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-23
-$0.053 per million tokens
-blended at 24:1 input:output"/><circle cx="392.0" cy="217.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-24
-$0.046 per million tokens
-blended at 24:1 input:output"/><circle cx="395.3" cy="214.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-25
-$0.048 per million tokens
-blended at 24:1 input:output"/><circle cx="398.7" cy="214.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-26
-$0.048 per million tokens
-blended at 24:1 input:output"/><circle cx="402.1" cy="200.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-27
-$0.066 per million tokens
-blended at 24:1 input:output"/><circle cx="405.5" cy="209.2" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-28
-$0.055 per million tokens
-blended at 24:1 input:output"/><circle cx="408.8" cy="217.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-29
-$0.045 per million tokens
-blended at 24:1 input:output"/><circle cx="412.2" cy="211.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-30
-$0.052 per million tokens
-blended at 24:1 input:output"/><circle cx="415.6" cy="204.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-10-31
-$0.062 per million tokens
-blended at 24:1 input:output"/><circle cx="418.9" cy="207.3" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-01
-$0.057 per million tokens
-blended at 24:1 input:output"/><circle cx="422.3" cy="206.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-02
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="425.7" cy="206.3" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-03
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="429.1" cy="205.8" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-04
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="432.4" cy="202.2" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-05
-$0.064 per million tokens
-blended at 24:1 input:output"/><circle cx="435.8" cy="204.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-06
-$0.062 per million tokens
-blended at 24:1 input:output"/><circle cx="439.2" cy="201.7" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-07
-$0.065 per million tokens
-blended at 24:1 input:output"/><circle cx="442.6" cy="202.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-08
-$0.065 per million tokens
-blended at 24:1 input:output"/><circle cx="445.9" cy="201.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-09
-$0.065 per million tokens
-blended at 24:1 input:output"/><circle cx="449.3" cy="202.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-10
-$0.064 per million tokens
-blended at 24:1 input:output"/><circle cx="452.7" cy="204.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-11
-$0.062 per million tokens
-blended at 24:1 input:output"/><circle cx="456.1" cy="203.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-12
-$0.063 per million tokens
-blended at 24:1 input:output"/><circle cx="459.4" cy="206.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-13
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="462.8" cy="202.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-14
-$0.063 per million tokens
-blended at 24:1 input:output"/><circle cx="466.2" cy="205.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-15
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="469.5" cy="204.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-16
-$0.062 per million tokens
-blended at 24:1 input:output"/><circle cx="472.9" cy="207.8" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-17
-$0.057 per million tokens
-blended at 24:1 input:output"/><circle cx="476.3" cy="208.9" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-18
-$0.055 per million tokens
-blended at 24:1 input:output"/><circle cx="479.7" cy="211.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-19
-$0.052 per million tokens
-blended at 24:1 input:output"/><circle cx="483.0" cy="207.3" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-20
-$0.057 per million tokens
-blended at 24:1 input:output"/><circle cx="486.4" cy="205.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-21
-$0.060 per million tokens
-blended at 24:1 input:output"/><circle cx="489.8" cy="203.6" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-22
-$0.062 per million tokens
-blended at 24:1 input:output"/><circle cx="499.9" cy="204.7" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-25
-$0.061 per million tokens
-blended at 24:1 input:output"/><circle cx="513.4" cy="205.5" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-11-29
-$0.060 per million tokens
-blended at 24:1 input:output"/><circle cx="523.5" cy="206.1" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-02
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="530.3" cy="206.8" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-04
-$0.058 per million tokens
-blended at 24:1 input:output"/><circle cx="537.0" cy="204.3" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-06
-$0.061 per million tokens
-blended at 24:1 input:output"/><circle cx="547.1" cy="204.4" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-09
-$0.061 per million tokens
-blended at 24:1 input:output"/><circle cx="553.9" cy="206.7" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-11
-$0.058 per million tokens
-blended at 24:1 input:output"/><circle cx="557.3" cy="205.8" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-12
-$0.059 per million tokens
-blended at 24:1 input:output"/><circle cx="560.6" cy="209.4" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-13
-$0.054 per million tokens
-blended at 24:1 input:output"/><circle cx="564.0" cy="208.0" r="4.2" fill="transparent" data-t="GPT-6 Luna · 2026-12-14
-$0.056 per million tokens
-blended at 24:1 input:output"/><polyline points="392.0,120.1 395.3,119.6 398.7,117.3 402.1,115.1 405.5,114.3 408.8,118.7 412.2,121.1 415.6,116.9 418.9,121.0 422.3,121.9 425.7,120.2 429.1,121.3 432.4,115.7 435.8,113.7 439.2,115.2 442.6,118.3 445.9,117.9 449.3,118.6 452.7,112.6 456.1,115.8 459.4,113.3 462.8,117.2 466.2,118.5 469.5,118.2 472.9,116.3 476.3,116.6 479.7,119.4 483.0,120.4 486.4,123.9 489.8,125.7 499.9,116.4 513.4,117.8 523.5,112.9 530.3,116.7 537.0,119.0 547.1,114.3 553.9,112.5 557.3,118.7 560.6,113.2 564.0,119.1" fill="none" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="2,2" opacity=".9"/><circle cx="392.0" cy="120.1" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-24
-$0.422 per million tokens
-blended at 74:1 input:output"/><circle cx="395.3" cy="119.6" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-25
-$0.427 per million tokens
-blended at 74:1 input:output"/><circle cx="398.7" cy="117.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-26
-$0.451 per million tokens
-blended at 74:1 input:output"/><circle cx="402.1" cy="115.1" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-27
-$0.473 per million tokens
-blended at 74:1 input:output"/><circle cx="405.5" cy="114.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-28
-$0.483 per million tokens
-blended at 74:1 input:output"/><circle cx="408.8" cy="118.7" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-29
-$0.436 per million tokens
-blended at 74:1 input:output"/><circle cx="412.2" cy="121.1" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-30
-$0.413 per million tokens
-blended at 74:1 input:output"/><circle cx="415.6" cy="116.9" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-10-31
-$0.455 per million tokens
-blended at 74:1 input:output"/><circle cx="418.9" cy="121.0" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-01
-$0.414 per million tokens
-blended at 74:1 input:output"/><circle cx="422.3" cy="121.9" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-02
-$0.405 per million tokens
-blended at 74:1 input:output"/><circle cx="425.7" cy="120.2" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-03
-$0.421 per million tokens
-blended at 74:1 input:output"/><circle cx="429.1" cy="121.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-04
-$0.411 per million tokens
-blended at 74:1 input:output"/><circle cx="432.4" cy="115.7" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-05
-$0.467 per million tokens
-blended at 74:1 input:output"/><circle cx="435.8" cy="113.7" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-06
-$0.489 per million tokens
-blended at 74:1 input:output"/><circle cx="439.2" cy="115.2" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-07
-$0.473 per million tokens
-blended at 74:1 input:output"/><circle cx="442.6" cy="118.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-08
-$0.440 per million tokens
-blended at 74:1 input:output"/><circle cx="445.9" cy="117.9" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-09
-$0.444 per million tokens
-blended at 74:1 input:output"/><circle cx="449.3" cy="118.6" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-10
-$0.438 per million tokens
-blended at 74:1 input:output"/><circle cx="452.7" cy="112.6" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-11
-$0.502 per million tokens
-blended at 74:1 input:output"/><circle cx="456.1" cy="115.8" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-12
-$0.466 per million tokens
-blended at 74:1 input:output"/><circle cx="459.4" cy="113.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-13
-$0.494 per million tokens
-blended at 74:1 input:output"/><circle cx="462.8" cy="117.2" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-14
-$0.452 per million tokens
-blended at 74:1 input:output"/><circle cx="466.2" cy="118.5" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-15
-$0.439 per million tokens
-blended at 74:1 input:output"/><circle cx="469.5" cy="118.2" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-16
-$0.442 per million tokens
-blended at 74:1 input:output"/><circle cx="472.9" cy="116.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-17
-$0.461 per million tokens
-blended at 74:1 input:output"/><circle cx="476.3" cy="116.6" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-18
-$0.458 per million tokens
-blended at 74:1 input:output"/><circle cx="479.7" cy="119.4" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-19
-$0.429 per million tokens
-blended at 74:1 input:output"/><circle cx="483.0" cy="120.4" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-20
-$0.420 per million tokens
-blended at 74:1 input:output"/><circle cx="486.4" cy="123.9" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-21
-$0.387 per million tokens
-blended at 74:1 input:output"/><circle cx="489.8" cy="125.7" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-22
-$0.371 per million tokens
-blended at 74:1 input:output"/><circle cx="499.9" cy="116.4" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-25
-$0.460 per million tokens
-blended at 74:1 input:output"/><circle cx="513.4" cy="117.8" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-11-29
-$0.446 per million tokens
-blended at 74:1 input:output"/><circle cx="523.5" cy="112.9" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-02
-$0.498 per million tokens
-blended at 74:1 input:output"/><circle cx="530.3" cy="116.7" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-04
-$0.457 per million tokens
-blended at 74:1 input:output"/><circle cx="537.0" cy="119.0" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-06
-$0.433 per million tokens
-blended at 74:1 input:output"/><circle cx="547.1" cy="114.3" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-09
-$0.483 per million tokens
-blended at 74:1 input:output"/><circle cx="553.9" cy="112.5" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-11
-$0.503 per million tokens
-blended at 74:1 input:output"/><circle cx="557.3" cy="118.7" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-12
-$0.437 per million tokens
-blended at 74:1 input:output"/><circle cx="560.6" cy="113.2" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-13
-$0.495 per million tokens
-blended at 74:1 input:output"/><circle cx="564.0" cy="119.1" r="4.2" fill="transparent" data-t="Kimi K3.1 Pro · 2026-12-14
-$0.433 per million tokens
-blended at 74:1 input:output"/><polyline points="385.2,224.7 388.6,230.1 392.0,237.5 395.3,236.4 398.7,232.6 402.1,231.6 405.5,230.2 408.8,225.9 412.2,222.9 415.6,231.5 418.9,232.4 422.3,229.8 425.7,230.2 429.1,231.5 432.4,231.2 435.8,229.4 439.2,232.5 442.6,231.8 445.9,230.7 449.3,230.2 452.7,227.9 456.1,224.3 459.4,228.6 462.8,230.4 466.2,230.7 469.5,229.1 472.9,228.7 476.3,226.1 479.7,228.7 483.0,226.0 486.4,227.4 489.8,230.7 499.9,226.9 513.4,228.3 523.5,228.5 530.3,228.2 537.0,230.1 547.1,229.2 553.9,230.5 557.3,229.6 560.6,231.4 564.0,227.4" fill="none" stroke="#0B6374" stroke-width="1.7" stroke-dasharray="2,2" opacity=".9"/><circle cx="385.2" cy="224.7" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-22
-$0.038 per million tokens
-blended at 60:1 input:output"/><circle cx="388.6" cy="230.1" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-23
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="392.0" cy="237.5" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-24
-$0.029 per million tokens
-blended at 60:1 input:output"/><circle cx="395.3" cy="236.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-25
-$0.029 per million tokens
-blended at 60:1 input:output"/><circle cx="398.7" cy="232.6" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-26
-$0.032 per million tokens
-blended at 60:1 input:output"/><circle cx="402.1" cy="231.6" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-27
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="405.5" cy="230.2" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-28
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="408.8" cy="225.9" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-29
-$0.037 per million tokens
-blended at 60:1 input:output"/><circle cx="412.2" cy="222.9" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-30
-$0.040 per million tokens
-blended at 60:1 input:output"/><circle cx="415.6" cy="231.5" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-10-31
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="418.9" cy="232.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-01
-$0.032 per million tokens
-blended at 60:1 input:output"/><circle cx="422.3" cy="229.8" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-02
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="425.7" cy="230.2" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-03
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="429.1" cy="231.5" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-04
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="432.4" cy="231.2" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-05
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="435.8" cy="229.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-06
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="439.2" cy="232.5" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-07
-$0.032 per million tokens
-blended at 60:1 input:output"/><circle cx="442.6" cy="231.8" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-08
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="445.9" cy="230.7" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-09
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="449.3" cy="230.2" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-10
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="452.7" cy="227.9" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-11
-$0.036 per million tokens
-blended at 60:1 input:output"/><circle cx="456.1" cy="224.3" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-12
-$0.039 per million tokens
-blended at 60:1 input:output"/><circle cx="459.4" cy="228.6" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-13
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="462.8" cy="230.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-14
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="466.2" cy="230.7" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-15
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="469.5" cy="229.1" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-16
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="472.9" cy="228.7" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-17
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="476.3" cy="226.1" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-18
-$0.037 per million tokens
-blended at 60:1 input:output"/><circle cx="479.7" cy="228.7" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-19
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="483.0" cy="226.0" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-20
-$0.037 per million tokens
-blended at 60:1 input:output"/><circle cx="486.4" cy="227.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-21
-$0.036 per million tokens
-blended at 60:1 input:output"/><circle cx="489.8" cy="230.7" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-22
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="499.9" cy="226.9" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-25
-$0.036 per million tokens
-blended at 60:1 input:output"/><circle cx="513.4" cy="228.3" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-11-29
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="523.5" cy="228.5" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-02
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="530.3" cy="228.2" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-04
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="537.0" cy="230.1" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-06
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="547.1" cy="229.2" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-09
-$0.035 per million tokens
-blended at 60:1 input:output"/><circle cx="553.9" cy="230.5" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-11
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="557.3" cy="229.6" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-12
-$0.034 per million tokens
-blended at 60:1 input:output"/><circle cx="560.6" cy="231.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-13
-$0.033 per million tokens
-blended at 60:1 input:output"/><circle cx="564.0" cy="227.4" r="4.2" fill="transparent" data-t="MiniMax M3.1 Flash · 2026-12-14
-$0.036 per million tokens
-blended at 60:1 input:output"/><polyline points="58.0,128.5 61.4,125.7 64.7,136.3 68.1,140.2 71.5,136.8 74.9,130.6 78.2,130.2 81.6,127.3 85.0,133.4 88.4,138.0 91.7,124.4 95.1,137.9 98.5,126.7 101.9,126.1 105.2,122.8 108.6,127.2 112.0,126.9 115.3,132.8 118.7,119.0 122.1,122.5 128.8,124.3 132.2,125.3 135.6,127.5 139.0,121.5 142.3,122.3 145.7,126.8 149.1,123.0 152.5,120.2 155.8,121.3 159.2,131.9 162.6,126.3 165.9,136.0 169.3,125.5 172.7,123.9 176.1,125.5 179.4,130.8 182.8,135.1 186.2,131.5 189.6,123.3 192.9,122.6 199.7,119.7 203.1,123.4 206.4,120.1 209.8,122.9 213.2,128.7 216.5,117.5 219.9,123.4 223.3,127.6 226.7,131.1 230.0,128.8 233.4,122.8 236.8,126.8 240.2,124.5 243.5,119.9 246.9,125.3 250.3,128.4 253.7,119.6 257.0,121.9 260.4,119.4 263.8,126.2 267.1,129.5 273.9,113.5 277.3,119.5 280.6,125.7 284.0,121.1 287.4,118.6 290.8,118.2 294.1,128.2 297.5,120.2 300.9,129.0 304.3,124.5 307.6,123.7 311.0,129.7 314.4,135.4 317.7,123.4 321.1,136.2 324.5,133.9 327.9,121.3 331.2,140.6 334.6,141.0 338.0,143.8 341.4,139.3 344.7,142.0 348.1,136.1 351.5,142.6 354.9,138.4 358.2,132.0 361.6,129.4 365.0,137.2 368.3,130.4 371.7,130.6 375.1,137.9 378.5,138.6 381.8,134.0 385.2,139.6 388.6,133.9 392.0,152.6 395.3,137.3 398.7,143.1 402.1,140.3 405.5,141.8 408.8,140.4 412.2,141.1 415.6,136.7 418.9,141.7 422.3,139.0 425.7,138.3 429.1,129.6 432.4,139.8 435.8,132.2 439.2,142.5 442.6,142.4 445.9,137.1 449.3,136.4 452.7,139.1 456.1,131.0 459.4,126.3 462.8,136.1 466.2,137.3 469.5,130.6 472.9,136.9 476.3,135.0 479.7,151.1 483.0,134.6 486.4,135.6 489.8,128.7 499.9,130.9 513.4,161.6 523.5,148.7 530.3,137.9 537.0,142.1 547.1,137.8 553.9,161.0 557.3,158.5 560.6,164.6 564.0,156.2" fill="none" stroke="#B05C1F" stroke-width="1.7" stroke-dasharray="2,2" opacity=".9"/><circle cx="58.0" cy="128.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-17
-$0.349 per million tokens
-blended at 97:1 input:output"/><circle cx="61.4" cy="125.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-18
-$0.372 per million tokens
-blended at 97:1 input:output"/><circle cx="64.7" cy="136.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-19
-$0.291 per million tokens
-blended at 97:1 input:output"/><circle cx="68.1" cy="140.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-20
-$0.266 per million tokens
-blended at 97:1 input:output"/><circle cx="71.5" cy="136.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-21
-$0.288 per million tokens
-blended at 97:1 input:output"/><circle cx="74.9" cy="130.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-22
-$0.332 per million tokens
-blended at 97:1 input:output"/><circle cx="78.2" cy="130.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-23
-$0.335 per million tokens
-blended at 97:1 input:output"/><circle cx="81.6" cy="127.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-24
-$0.359 per million tokens
-blended at 97:1 input:output"/><circle cx="85.0" cy="133.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-25
-$0.312 per million tokens
-blended at 97:1 input:output"/><circle cx="88.4" cy="138.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-26
-$0.280 per million tokens
-blended at 97:1 input:output"/><circle cx="91.7" cy="124.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-27
-$0.383 per million tokens
-blended at 97:1 input:output"/><circle cx="95.1" cy="137.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-28
-$0.281 per million tokens
-blended at 97:1 input:output"/><circle cx="98.5" cy="126.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-29
-$0.363 per million tokens
-blended at 97:1 input:output"/><circle cx="101.9" cy="126.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-30
-$0.369 per million tokens
-blended at 97:1 input:output"/><circle cx="105.2" cy="122.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-07-31
-$0.397 per million tokens
-blended at 97:1 input:output"/><circle cx="108.6" cy="127.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-01
-$0.359 per million tokens
-blended at 97:1 input:output"/><circle cx="112.0" cy="126.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-02
-$0.362 per million tokens
-blended at 97:1 input:output"/><circle cx="115.3" cy="132.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-03
-$0.316 per million tokens
-blended at 97:1 input:output"/><circle cx="118.7" cy="119.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-04
-$0.433 per million tokens
-blended at 97:1 input:output"/><circle cx="122.1" cy="122.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-05
-$0.400 per million tokens
-blended at 97:1 input:output"/><circle cx="128.8" cy="124.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-07
-$0.383 per million tokens
-blended at 97:1 input:output"/><circle cx="132.2" cy="125.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-08
-$0.375 per million tokens
-blended at 97:1 input:output"/><circle cx="135.6" cy="127.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-09
-$0.357 per million tokens
-blended at 97:1 input:output"/><circle cx="139.0" cy="121.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-10
-$0.409 per million tokens
-blended at 97:1 input:output"/><circle cx="142.3" cy="122.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-11
-$0.401 per million tokens
-blended at 97:1 input:output"/><circle cx="145.7" cy="126.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-12
-$0.362 per million tokens
-blended at 97:1 input:output"/><circle cx="149.1" cy="123.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-13
-$0.396 per million tokens
-blended at 97:1 input:output"/><circle cx="152.5" cy="120.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-14
-$0.421 per million tokens
-blended at 97:1 input:output"/><circle cx="155.8" cy="121.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-15
-$0.411 per million tokens
-blended at 97:1 input:output"/><circle cx="159.2" cy="131.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-16
-$0.322 per million tokens
-blended at 97:1 input:output"/><circle cx="162.6" cy="126.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-17
-$0.367 per million tokens
-blended at 97:1 input:output"/><circle cx="165.9" cy="136.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-18
-$0.293 per million tokens
-blended at 97:1 input:output"/><circle cx="169.3" cy="125.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-19
-$0.373 per million tokens
-blended at 97:1 input:output"/><circle cx="172.7" cy="123.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-20
-$0.387 per million tokens
-blended at 97:1 input:output"/><circle cx="176.1" cy="125.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-21
-$0.373 per million tokens
-blended at 97:1 input:output"/><circle cx="179.4" cy="130.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-22
-$0.330 per million tokens
-blended at 97:1 input:output"/><circle cx="182.8" cy="135.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-23
-$0.300 per million tokens
-blended at 97:1 input:output"/><circle cx="186.2" cy="131.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-24
-$0.325 per million tokens
-blended at 97:1 input:output"/><circle cx="189.6" cy="123.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-25
-$0.393 per million tokens
-blended at 97:1 input:output"/><circle cx="192.9" cy="122.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-26
-$0.399 per million tokens
-blended at 97:1 input:output"/><circle cx="199.7" cy="119.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-28
-$0.426 per million tokens
-blended at 97:1 input:output"/><circle cx="203.1" cy="123.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-29
-$0.392 per million tokens
-blended at 97:1 input:output"/><circle cx="206.4" cy="120.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-30
-$0.422 per million tokens
-blended at 97:1 input:output"/><circle cx="209.8" cy="122.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-08-31
-$0.396 per million tokens
-blended at 97:1 input:output"/><circle cx="213.2" cy="128.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-01
-$0.347 per million tokens
-blended at 97:1 input:output"/><circle cx="216.5" cy="117.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-02
-$0.449 per million tokens
-blended at 97:1 input:output"/><circle cx="219.9" cy="123.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-03
-$0.392 per million tokens
-blended at 97:1 input:output"/><circle cx="223.3" cy="127.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-04
-$0.356 per million tokens
-blended at 97:1 input:output"/><circle cx="226.7" cy="131.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-05
-$0.328 per million tokens
-blended at 97:1 input:output"/><circle cx="230.0" cy="128.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-06
-$0.346 per million tokens
-blended at 97:1 input:output"/><circle cx="233.4" cy="122.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-07
-$0.397 per million tokens
-blended at 97:1 input:output"/><circle cx="236.8" cy="126.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-08
-$0.362 per million tokens
-blended at 97:1 input:output"/><circle cx="240.2" cy="124.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-09
-$0.382 per million tokens
-blended at 97:1 input:output"/><circle cx="243.5" cy="119.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-10
-$0.425 per million tokens
-blended at 97:1 input:output"/><circle cx="246.9" cy="125.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-11
-$0.375 per million tokens
-blended at 97:1 input:output"/><circle cx="250.3" cy="128.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-12
-$0.350 per million tokens
-blended at 97:1 input:output"/><circle cx="253.7" cy="119.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-13
-$0.428 per million tokens
-blended at 97:1 input:output"/><circle cx="257.0" cy="121.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-14
-$0.405 per million tokens
-blended at 97:1 input:output"/><circle cx="260.4" cy="119.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-15
-$0.429 per million tokens
-blended at 97:1 input:output"/><circle cx="263.8" cy="126.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-16
-$0.368 per million tokens
-blended at 97:1 input:output"/><circle cx="267.1" cy="129.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-17
-$0.341 per million tokens
-blended at 97:1 input:output"/><circle cx="273.9" cy="113.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-19
-$0.492 per million tokens
-blended at 97:1 input:output"/><circle cx="277.3" cy="119.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-20
-$0.428 per million tokens
-blended at 97:1 input:output"/><circle cx="280.6" cy="125.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-21
-$0.371 per million tokens
-blended at 97:1 input:output"/><circle cx="284.0" cy="121.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-22
-$0.413 per million tokens
-blended at 97:1 input:output"/><circle cx="287.4" cy="118.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-23
-$0.437 per million tokens
-blended at 97:1 input:output"/><circle cx="290.8" cy="118.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-24
-$0.442 per million tokens
-blended at 97:1 input:output"/><circle cx="294.1" cy="128.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-25
-$0.351 per million tokens
-blended at 97:1 input:output"/><circle cx="297.5" cy="120.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-26
-$0.422 per million tokens
-blended at 97:1 input:output"/><circle cx="300.9" cy="129.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-27
-$0.344 per million tokens
-blended at 97:1 input:output"/><circle cx="304.3" cy="124.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-28
-$0.382 per million tokens
-blended at 97:1 input:output"/><circle cx="307.6" cy="123.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-29
-$0.389 per million tokens
-blended at 97:1 input:output"/><circle cx="311.0" cy="129.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-09-30
-$0.339 per million tokens
-blended at 97:1 input:output"/><circle cx="314.4" cy="135.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-01
-$0.297 per million tokens
-blended at 97:1 input:output"/><circle cx="317.7" cy="123.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-02
-$0.392 per million tokens
-blended at 97:1 input:output"/><circle cx="321.1" cy="136.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-03
-$0.292 per million tokens
-blended at 97:1 input:output"/><circle cx="324.5" cy="133.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-04
-$0.308 per million tokens
-blended at 97:1 input:output"/><circle cx="327.9" cy="121.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-05
-$0.411 per million tokens
-blended at 97:1 input:output"/><circle cx="331.2" cy="140.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-06
-$0.264 per million tokens
-blended at 97:1 input:output"/><circle cx="334.6" cy="141.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-07
-$0.262 per million tokens
-blended at 97:1 input:output"/><circle cx="338.0" cy="143.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-08
-$0.245 per million tokens
-blended at 97:1 input:output"/><circle cx="341.4" cy="139.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-09
-$0.272 per million tokens
-blended at 97:1 input:output"/><circle cx="344.7" cy="142.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-10
-$0.255 per million tokens
-blended at 97:1 input:output"/><circle cx="348.1" cy="136.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-11
-$0.293 per million tokens
-blended at 97:1 input:output"/><circle cx="351.5" cy="142.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-12
-$0.252 per million tokens
-blended at 97:1 input:output"/><circle cx="354.9" cy="138.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-13
-$0.278 per million tokens
-blended at 97:1 input:output"/><circle cx="358.2" cy="132.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-14
-$0.321 per million tokens
-blended at 97:1 input:output"/><circle cx="361.6" cy="129.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-15
-$0.342 per million tokens
-blended at 97:1 input:output"/><circle cx="365.0" cy="137.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-16
-$0.286 per million tokens
-blended at 97:1 input:output"/><circle cx="368.3" cy="130.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-17
-$0.334 per million tokens
-blended at 97:1 input:output"/><circle cx="371.7" cy="130.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-18
-$0.332 per million tokens
-blended at 97:1 input:output"/><circle cx="375.1" cy="137.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-19
-$0.281 per million tokens
-blended at 97:1 input:output"/><circle cx="378.5" cy="138.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-20
-$0.276 per million tokens
-blended at 97:1 input:output"/><circle cx="381.8" cy="134.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-21
-$0.307 per million tokens
-blended at 97:1 input:output"/><circle cx="385.2" cy="139.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-22
-$0.270 per million tokens
-blended at 97:1 input:output"/><circle cx="388.6" cy="133.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-23
-$0.308 per million tokens
-blended at 97:1 input:output"/><circle cx="392.0" cy="152.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-24
-$0.200 per million tokens
-blended at 97:1 input:output"/><circle cx="395.3" cy="137.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-25
-$0.285 per million tokens
-blended at 97:1 input:output"/><circle cx="398.7" cy="143.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-26
-$0.249 per million tokens
-blended at 97:1 input:output"/><circle cx="402.1" cy="140.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-27
-$0.266 per million tokens
-blended at 97:1 input:output"/><circle cx="405.5" cy="141.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-28
-$0.257 per million tokens
-blended at 97:1 input:output"/><circle cx="408.8" cy="140.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-29
-$0.265 per million tokens
-blended at 97:1 input:output"/><circle cx="412.2" cy="141.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-30
-$0.261 per million tokens
-blended at 97:1 input:output"/><circle cx="415.6" cy="136.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-10-31
-$0.289 per million tokens
-blended at 97:1 input:output"/><circle cx="418.9" cy="141.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-01
-$0.258 per million tokens
-blended at 97:1 input:output"/><circle cx="422.3" cy="139.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-02
-$0.274 per million tokens
-blended at 97:1 input:output"/><circle cx="425.7" cy="138.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-03
-$0.279 per million tokens
-blended at 97:1 input:output"/><circle cx="429.1" cy="129.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-04
-$0.340 per million tokens
-blended at 97:1 input:output"/><circle cx="432.4" cy="139.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-05
-$0.269 per million tokens
-blended at 97:1 input:output"/><circle cx="435.8" cy="132.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-06
-$0.320 per million tokens
-blended at 97:1 input:output"/><circle cx="439.2" cy="142.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-07
-$0.253 per million tokens
-blended at 97:1 input:output"/><circle cx="442.6" cy="142.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-08
-$0.253 per million tokens
-blended at 97:1 input:output"/><circle cx="445.9" cy="137.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-09
-$0.286 per million tokens
-blended at 97:1 input:output"/><circle cx="449.3" cy="136.4" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-10
-$0.291 per million tokens
-blended at 97:1 input:output"/><circle cx="452.7" cy="139.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-11
-$0.273 per million tokens
-blended at 97:1 input:output"/><circle cx="456.1" cy="131.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-12
-$0.329 per million tokens
-blended at 97:1 input:output"/><circle cx="459.4" cy="126.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-13
-$0.367 per million tokens
-blended at 97:1 input:output"/><circle cx="462.8" cy="136.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-14
-$0.293 per million tokens
-blended at 97:1 input:output"/><circle cx="466.2" cy="137.3" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-15
-$0.285 per million tokens
-blended at 97:1 input:output"/><circle cx="469.5" cy="130.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-16
-$0.332 per million tokens
-blended at 97:1 input:output"/><circle cx="472.9" cy="136.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-17
-$0.287 per million tokens
-blended at 97:1 input:output"/><circle cx="476.3" cy="135.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-18
-$0.300 per million tokens
-blended at 97:1 input:output"/><circle cx="479.7" cy="151.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-19
-$0.207 per million tokens
-blended at 97:1 input:output"/><circle cx="483.0" cy="134.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-20
-$0.303 per million tokens
-blended at 97:1 input:output"/><circle cx="486.4" cy="135.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-21
-$0.296 per million tokens
-blended at 97:1 input:output"/><circle cx="489.8" cy="128.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-22
-$0.347 per million tokens
-blended at 97:1 input:output"/><circle cx="499.9" cy="130.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-25
-$0.330 per million tokens
-blended at 97:1 input:output"/><circle cx="513.4" cy="161.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-11-29
-$0.163 per million tokens
-blended at 97:1 input:output"/><circle cx="523.5" cy="148.7" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-02
-$0.219 per million tokens
-blended at 97:1 input:output"/><circle cx="530.3" cy="137.9" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-04
-$0.281 per million tokens
-blended at 97:1 input:output"/><circle cx="537.0" cy="142.1" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-06
-$0.255 per million tokens
-blended at 97:1 input:output"/><circle cx="547.1" cy="137.8" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-09
-$0.281 per million tokens
-blended at 97:1 input:output"/><circle cx="553.9" cy="161.0" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-11
-$0.165 per million tokens
-blended at 97:1 input:output"/><circle cx="557.3" cy="158.5" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-12
-$0.175 per million tokens
-blended at 97:1 input:output"/><circle cx="560.6" cy="164.6" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-13
-$0.152 per million tokens
-blended at 97:1 input:output"/><circle cx="564.0" cy="156.2" r="4.2" fill="transparent" data-t="Nemotron 3 Ultra · 2026-12-14
-$0.184 per million tokens
-blended at 97:1 input:output"/><polyline points="169.3,120.1 172.7,121.0 176.1,117.6 179.4,118.4 182.8,121.3 186.2,120.7 189.6,121.6 192.9,121.4 199.7,121.0 203.1,118.2 206.4,114.4 209.8,122.9 213.2,122.3 216.5,123.2 219.9,124.2 223.3,123.9 226.7,121.4 230.0,120.1 233.4,120.5 236.8,119.1 240.2,114.5 243.5,115.1 246.9,111.4 250.3,108.0 253.7,106.3 257.0,118.8 260.4,119.5 263.8,125.4 267.1,119.4 273.9,129.1 277.3,123.8 280.6,118.7 284.0,122.0 287.4,123.7 290.8,117.3 294.1,120.7 297.5,125.7 300.9,125.4 304.3,123.0 307.6,128.0 311.0,128.2 314.4,131.3 317.7,134.2 321.1,131.0 324.5,134.2 327.9,136.4 331.2,133.2 334.6,134.2 338.0,132.3 341.4,134.6 344.7,133.1 348.1,141.7 351.5,135.0 354.9,130.4 358.2,129.7 361.6,130.2 365.0,129.2 368.3,132.9 371.7,132.6 375.1,132.0 378.5,123.0 381.8,135.3 385.2,137.5 388.6,142.7 392.0,140.4 395.3,137.4 398.7,140.9 402.1,146.4 405.5,143.4 408.8,140.6 412.2,139.0 415.6,124.5 418.9,141.9 422.3,144.1 425.7,142.0 429.1,139.8 432.4,142.0 435.8,138.4 439.2,138.4 442.6,143.1 445.9,141.1 449.3,140.9 452.7,140.2 456.1,141.8 459.4,139.5 462.8,146.4 466.2,147.3 469.5,144.3 472.9,141.9 476.3,141.0 479.7,143.1 483.0,144.9 486.4,146.5 489.8,148.5 499.9,140.1 513.4,142.0 523.5,144.0 530.3,146.3 537.0,147.1 547.1,142.5 553.9,146.9 557.3,146.6 560.6,139.0 564.0,146.7" fill="none" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="7,2,2,2" opacity=".9"/><circle cx="169.3" cy="120.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-19
-$0.423 per million tokens
-blended at 45:1 input:output"/><circle cx="172.7" cy="121.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-20
-$0.414 per million tokens
-blended at 45:1 input:output"/><circle cx="176.1" cy="117.6" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-21
-$0.448 per million tokens
-blended at 45:1 input:output"/><circle cx="179.4" cy="118.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-22
-$0.440 per million tokens
-blended at 45:1 input:output"/><circle cx="182.8" cy="121.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-23
-$0.411 per million tokens
-blended at 45:1 input:output"/><circle cx="186.2" cy="120.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-24
-$0.417 per million tokens
-blended at 45:1 input:output"/><circle cx="189.6" cy="121.6" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-25
-$0.408 per million tokens
-blended at 45:1 input:output"/><circle cx="192.9" cy="121.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-26
-$0.410 per million tokens
-blended at 45:1 input:output"/><circle cx="199.7" cy="121.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-28
-$0.414 per million tokens
-blended at 45:1 input:output"/><circle cx="203.1" cy="118.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-29
-$0.441 per million tokens
-blended at 45:1 input:output"/><circle cx="206.4" cy="114.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-30
-$0.481 per million tokens
-blended at 45:1 input:output"/><circle cx="209.8" cy="122.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-08-31
-$0.396 per million tokens
-blended at 45:1 input:output"/><circle cx="213.2" cy="122.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-01
-$0.402 per million tokens
-blended at 45:1 input:output"/><circle cx="216.5" cy="123.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-02
-$0.394 per million tokens
-blended at 45:1 input:output"/><circle cx="219.9" cy="124.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-03
-$0.385 per million tokens
-blended at 45:1 input:output"/><circle cx="223.3" cy="123.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-04
-$0.387 per million tokens
-blended at 45:1 input:output"/><circle cx="226.7" cy="121.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-05
-$0.410 per million tokens
-blended at 45:1 input:output"/><circle cx="230.0" cy="120.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-06
-$0.423 per million tokens
-blended at 45:1 input:output"/><circle cx="233.4" cy="120.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-07
-$0.419 per million tokens
-blended at 45:1 input:output"/><circle cx="236.8" cy="119.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-08
-$0.432 per million tokens
-blended at 45:1 input:output"/><circle cx="240.2" cy="114.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-09
-$0.481 per million tokens
-blended at 45:1 input:output"/><circle cx="243.5" cy="115.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-10
-$0.474 per million tokens
-blended at 45:1 input:output"/><circle cx="246.9" cy="111.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-11
-$0.516 per million tokens
-blended at 45:1 input:output"/><circle cx="250.3" cy="108.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-12
-$0.558 per million tokens
-blended at 45:1 input:output"/><circle cx="253.7" cy="106.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-13
-$0.580 per million tokens
-blended at 45:1 input:output"/><circle cx="257.0" cy="118.8" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-14
-$0.435 per million tokens
-blended at 45:1 input:output"/><circle cx="260.4" cy="119.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-15
-$0.428 per million tokens
-blended at 45:1 input:output"/><circle cx="263.8" cy="125.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-16
-$0.374 per million tokens
-blended at 45:1 input:output"/><circle cx="267.1" cy="119.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-17
-$0.430 per million tokens
-blended at 45:1 input:output"/><circle cx="273.9" cy="129.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-19
-$0.343 per million tokens
-blended at 45:1 input:output"/><circle cx="277.3" cy="123.8" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-20
-$0.388 per million tokens
-blended at 45:1 input:output"/><circle cx="280.6" cy="118.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-21
-$0.436 per million tokens
-blended at 45:1 input:output"/><circle cx="284.0" cy="122.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-22
-$0.404 per million tokens
-blended at 45:1 input:output"/><circle cx="287.4" cy="123.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-23
-$0.389 per million tokens
-blended at 45:1 input:output"/><circle cx="290.8" cy="117.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-24
-$0.450 per million tokens
-blended at 45:1 input:output"/><circle cx="294.1" cy="120.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-25
-$0.417 per million tokens
-blended at 45:1 input:output"/><circle cx="297.5" cy="125.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-26
-$0.372 per million tokens
-blended at 45:1 input:output"/><circle cx="300.9" cy="125.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-27
-$0.374 per million tokens
-blended at 45:1 input:output"/><circle cx="304.3" cy="123.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-28
-$0.396 per million tokens
-blended at 45:1 input:output"/><circle cx="307.6" cy="128.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-29
-$0.352 per million tokens
-blended at 45:1 input:output"/><circle cx="311.0" cy="128.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-09-30
-$0.351 per million tokens
-blended at 45:1 input:output"/><circle cx="314.4" cy="131.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-01
-$0.327 per million tokens
-blended at 45:1 input:output"/><circle cx="317.7" cy="134.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-02
-$0.306 per million tokens
-blended at 45:1 input:output"/><circle cx="321.1" cy="131.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-03
-$0.329 per million tokens
-blended at 45:1 input:output"/><circle cx="324.5" cy="134.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-04
-$0.306 per million tokens
-blended at 45:1 input:output"/><circle cx="327.9" cy="136.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-05
-$0.291 per million tokens
-blended at 45:1 input:output"/><circle cx="331.2" cy="133.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-06
-$0.313 per million tokens
-blended at 45:1 input:output"/><circle cx="334.6" cy="134.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-07
-$0.306 per million tokens
-blended at 45:1 input:output"/><circle cx="338.0" cy="132.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-08
-$0.320 per million tokens
-blended at 45:1 input:output"/><circle cx="341.4" cy="134.6" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-09
-$0.303 per million tokens
-blended at 45:1 input:output"/><circle cx="344.7" cy="133.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-10
-$0.314 per million tokens
-blended at 45:1 input:output"/><circle cx="348.1" cy="141.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-11
-$0.258 per million tokens
-blended at 45:1 input:output"/><circle cx="351.5" cy="135.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-12
-$0.301 per million tokens
-blended at 45:1 input:output"/><circle cx="354.9" cy="130.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-13
-$0.333 per million tokens
-blended at 45:1 input:output"/><circle cx="358.2" cy="129.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-14
-$0.339 per million tokens
-blended at 45:1 input:output"/><circle cx="361.6" cy="130.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-15
-$0.335 per million tokens
-blended at 45:1 input:output"/><circle cx="365.0" cy="129.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-16
-$0.343 per million tokens
-blended at 45:1 input:output"/><circle cx="368.3" cy="132.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-17
-$0.315 per million tokens
-blended at 45:1 input:output"/><circle cx="371.7" cy="132.6" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-18
-$0.317 per million tokens
-blended at 45:1 input:output"/><circle cx="375.1" cy="132.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-19
-$0.322 per million tokens
-blended at 45:1 input:output"/><circle cx="378.5" cy="123.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-20
-$0.396 per million tokens
-blended at 45:1 input:output"/><circle cx="381.8" cy="135.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-21
-$0.298 per million tokens
-blended at 45:1 input:output"/><circle cx="385.2" cy="137.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-22
-$0.283 per million tokens
-blended at 45:1 input:output"/><circle cx="388.6" cy="142.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-23
-$0.251 per million tokens
-blended at 45:1 input:output"/><circle cx="392.0" cy="140.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-24
-$0.265 per million tokens
-blended at 45:1 input:output"/><circle cx="395.3" cy="137.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-25
-$0.284 per million tokens
-blended at 45:1 input:output"/><circle cx="398.7" cy="140.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-26
-$0.262 per million tokens
-blended at 45:1 input:output"/><circle cx="402.1" cy="146.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-27
-$0.231 per million tokens
-blended at 45:1 input:output"/><circle cx="405.5" cy="143.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-28
-$0.247 per million tokens
-blended at 45:1 input:output"/><circle cx="408.8" cy="140.6" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-29
-$0.264 per million tokens
-blended at 45:1 input:output"/><circle cx="412.2" cy="139.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-30
-$0.274 per million tokens
-blended at 45:1 input:output"/><circle cx="415.6" cy="124.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-10-31
-$0.382 per million tokens
-blended at 45:1 input:output"/><circle cx="418.9" cy="141.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-01
-$0.256 per million tokens
-blended at 45:1 input:output"/><circle cx="422.3" cy="144.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-02
-$0.244 per million tokens
-blended at 45:1 input:output"/><circle cx="425.7" cy="142.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-03
-$0.256 per million tokens
-blended at 45:1 input:output"/><circle cx="429.1" cy="139.8" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-04
-$0.269 per million tokens
-blended at 45:1 input:output"/><circle cx="432.4" cy="142.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-05
-$0.256 per million tokens
-blended at 45:1 input:output"/><circle cx="435.8" cy="138.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-06
-$0.278 per million tokens
-blended at 45:1 input:output"/><circle cx="439.2" cy="138.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-07
-$0.278 per million tokens
-blended at 45:1 input:output"/><circle cx="442.6" cy="143.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-08
-$0.249 per million tokens
-blended at 45:1 input:output"/><circle cx="445.9" cy="141.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-09
-$0.261 per million tokens
-blended at 45:1 input:output"/><circle cx="449.3" cy="140.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-10
-$0.262 per million tokens
-blended at 45:1 input:output"/><circle cx="452.7" cy="140.2" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-11
-$0.266 per million tokens
-blended at 45:1 input:output"/><circle cx="456.1" cy="141.8" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-12
-$0.257 per million tokens
-blended at 45:1 input:output"/><circle cx="459.4" cy="139.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-13
-$0.271 per million tokens
-blended at 45:1 input:output"/><circle cx="462.8" cy="146.4" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-14
-$0.231 per million tokens
-blended at 45:1 input:output"/><circle cx="466.2" cy="147.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-15
-$0.226 per million tokens
-blended at 45:1 input:output"/><circle cx="469.5" cy="144.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-16
-$0.243 per million tokens
-blended at 45:1 input:output"/><circle cx="472.9" cy="141.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-17
-$0.256 per million tokens
-blended at 45:1 input:output"/><circle cx="476.3" cy="141.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-18
-$0.262 per million tokens
-blended at 45:1 input:output"/><circle cx="479.7" cy="143.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-19
-$0.249 per million tokens
-blended at 45:1 input:output"/><circle cx="483.0" cy="144.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-20
-$0.239 per million tokens
-blended at 45:1 input:output"/><circle cx="486.4" cy="146.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-21
-$0.230 per million tokens
-blended at 45:1 input:output"/><circle cx="489.8" cy="148.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-22
-$0.220 per million tokens
-blended at 45:1 input:output"/><circle cx="499.9" cy="140.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-25
-$0.267 per million tokens
-blended at 45:1 input:output"/><circle cx="513.4" cy="142.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-11-29
-$0.255 per million tokens
-blended at 45:1 input:output"/><circle cx="523.5" cy="144.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-02
-$0.244 per million tokens
-blended at 45:1 input:output"/><circle cx="530.3" cy="146.3" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-04
-$0.232 per million tokens
-blended at 45:1 input:output"/><circle cx="537.0" cy="147.1" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-06
-$0.227 per million tokens
-blended at 45:1 input:output"/><circle cx="547.1" cy="142.5" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-09
-$0.253 per million tokens
-blended at 45:1 input:output"/><circle cx="553.9" cy="146.9" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-11
-$0.229 per million tokens
-blended at 45:1 input:output"/><circle cx="557.3" cy="146.6" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-12
-$0.230 per million tokens
-blended at 45:1 input:output"/><circle cx="560.6" cy="139.0" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-13
-$0.274 per million tokens
-blended at 45:1 input:output"/><circle cx="564.0" cy="146.7" r="4.2" fill="transparent" data-t="GLM 5.3 · 2026-12-14
-$0.229 per million tokens
-blended at 45:1 input:output"/><line x1="570" x2="586" y1="95.80411417964714" y2="95.80411417964714" stroke="#0B6374" stroke-width="1.7" stroke-dasharray="5,3"/><text x="591" y="99.30411417964714" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Claude Opus 5.5 $0.74</text><line x1="570" x2="586" y1="119.06307115908805" y2="119.06307115908805" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="2,2"/><text x="591" y="122.56307115908805" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Kimi K3.1 Pro $0.43</text><line x1="570" x2="586" y1="146.74423026927033" y2="146.74423026927033" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="7,2,2,2"/><text x="591" y="150.24423026927033" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">GLM 5.3 $0.23</text><line x1="570" x2="586" y1="158.74423026927033" y2="158.74423026927033" stroke="#B05C1F" stroke-width="1.7" stroke-dasharray="2,2"/><text x="591" y="162.24423026927033" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Nemotron 3 Ultra $0.18</text><line x1="570" x2="586" y1="208.00431020828884" y2="208.00431020828884" stroke="#B05C1F" stroke-width="1.7" stroke-dasharray="5,3"/><text x="591" y="211.50431020828884" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">GPT-6 Luna $0.06</text><line x1="570" x2="586" y1="220.9244178186872" y2="220.9244178186872" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="5,3"/><text x="591" y="224.4244178186872" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">GLM 5.3 Flash $0.04</text><line x1="570" x2="586" y1="232.9244178186872" y2="232.9244178186872" stroke="#0B6374" stroke-width="1.7" stroke-dasharray="2,2"/><text x="591" y="236.4244178186872" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">MiniMax M3.1 Flash $0.04</text><line x1="570" x2="586" y1="244.9244178186872" y2="244.9244178186872" stroke="#B05C1F" stroke-width="1.7"/><text x="591" y="248.4244178186872" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">DeepSeek V4.1 Flash $0.04</text><line x1="570" x2="586" y1="256.9244178186872" y2="256.9244178186872" stroke="#3E4B8E" stroke-width="1.7"/><text x="591" y="260.4244178186872" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">DeepSeek V4.1 Flash 10 $0.02</text><line x1="570" x2="586" y1="283.5353374750903" y2="283.5353374750903" stroke="#0B6374" stroke-width="1.7"/><text x="591" y="287.0353374750903" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Hy4 flash $0.01</text></g></svg><div class="cbfig-src">Source: OpenRouter effective prices, token-weighted across providers</div></figure><!--/CB:tokenprice--></div>
-<p class="cap">The quoted price of a model is its <i>output</i> price, and output is a few per cent of
-the tokens that change hands. Blended at the ratio each model is actually served at — 23:1 to 142:1
-across these ten — a million tokens costs between <b>$0.01 and $0.74</b>, a spread of seventy times
-between the cheapest flash model and the most expensive frontier one.</p>
+blended at 133:1 input:output"/><line x1="570" x2="586" y1="95.80411417964714" y2="95.80411417964714" stroke="#0B6374" stroke-width="1.7" stroke-dasharray="5,3"/><text x="591" y="99.30411417964714" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Claude Opus 5.5 $0.74</text><line x1="570" x2="586" y1="220.9244178186872" y2="220.9244178186872" stroke="#3E4B8E" stroke-width="1.7" stroke-dasharray="5,3"/><text x="591" y="224.4244178186872" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">GLM 5.3 Flash $0.04</text><line x1="570" x2="586" y1="232.9244178186872" y2="232.9244178186872" stroke="#B05C1F" stroke-width="1.7"/><text x="591" y="236.4244178186872" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">DeepSeek V4.1 Flash $0.04</text><line x1="570" x2="586" y1="250.83421196586102" y2="250.83421196586102" stroke="#3E4B8E" stroke-width="1.7"/><text x="591" y="254.33421196586102" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">DeepSeek V4.1 Flash 10 $0.02</text><line x1="570" x2="586" y1="283.5353374750903" y2="283.5353374750903" stroke="#0B6374" stroke-width="1.7"/><text x="591" y="287.0353374750903" text-anchor="start" style="font-size:9.5px;fill:#1B2420;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">Hy4 flash $0.01</text></g></svg><div class="cbfig-src">Source: OpenRouter effective prices, token-weighted across providers</div></figure><!--/CB:tokenprice--></div>
 <h3 style="font-size:.95rem;margin:26px 0 2px" id="definitions">Definitions<a class="anchor" href="#definitions" aria-label="link to this section">#</a></h3>
 <p>In one line, <b>ceiling revenue = tokens per hour × settled token price</b>, evaluated at
 chat-grade interactivity (≥30 tokens/sec per user), per single GPU. <b>Realized cash</b> then lands
@@ -3929,7 +3137,7 @@ to high is 1.9×, wide enough to swallow the entire margin either way, which is 
 the methodology gives for H100 and H200. The median model in this sample carries a gross conversion
 spread of <b>−7.8%</b> on H200 this week — the chip costs marginally more to rent than its median open model prints — and on the
 demand-weighted mix the spread is <b>−88%</b>, because the models actually being routed are the weak
-ones on this chip. The daily series in <a href="pricing-compute.html#5-a-chip-s-revenue-is-a-curve-not-a-number">Section 3 of Part 2</a> shows it has spent the whole four-month window between
+ones on this chip. The daily series in <a href="#the-margin-marked-daily-one-b200-five-models">Section 2</a> shows it has spent the whole four-month window between
 −30% and +6% without ever durably clearing on the median basis, and has not cleared at all on the
 weighted one. Read it as competitive pricing in mature silicon rather than a strict no-arbitrage bound:
 the best observed model on H200 still prints $11.38 against $5.29 of rent, and a volume-weighted
